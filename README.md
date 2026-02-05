@@ -306,3 +306,7 @@ Contributions are welcome! Please read the `CLAUDE.md` file for development cont
 ## License
 
 MIT License — See LICENSE file for details.
+
+---
+
+© 2026 Tucuxi, Inc.
