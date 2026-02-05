@@ -6,6 +6,8 @@ A parametric legal drafting and analysis tool that transforms indemnification cl
 ![Next.js](https://img.shields.io/badge/Next.js-14+-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)
 
+![Main Interface](docs/screenshots/screenshot-main.png)
+
 ## What is This?
 
 **Indemnification Architect** helps you:
@@ -24,6 +26,18 @@ The tool surfaces risk alerts when your selected positions create problematic co
 - **Multi-Provider AI Support**: Works with Anthropic Claude, OpenAI GPT, Google Gemini, Groq, OpenRouter, or local Ollama
 - **Secure API Key Storage**: Browser-encrypted key storage option (no server transmission)
 - **Dark-Themed UI**: Professional legal drafting interface
+
+### Component Sliders
+
+Adjust each component along a spectrum from "Favors Party A" to "Favors Party B":
+
+![Component Sliders](docs/screenshots/screenshot-sliders.png)
+
+### Risk Signal Detection
+
+The tool alerts you when slider combinations create problematic escape hatches or gaps:
+
+![Risk Signals](docs/screenshots/screenshot-risk-signals.png)
 
 ## Quick Start
 
@@ -130,6 +144,8 @@ Navigate to [http://localhost:3000](http://localhost:3000)
 
 5. **Export**: Use the export controls to copy the clause to your clipboard.
 
+![Generated Clause Output](docs/screenshots/screenshot-clause-output.png)
+
 ### Analysis Mode
 
 1. **Paste a Clause**: Click the "Paste or Upload Clause" section and paste your existing indemnification clause text.
@@ -139,6 +155,8 @@ Navigate to [http://localhost:3000](http://localhost:3000)
 3. **Review the Mapping**: Sliders will be set to match your clause. Components not found will be disabled.
 
 4. **Modify as Needed**: Adjust sliders to change positions or enable/disable components to add/remove provisions.
+
+![Analysis Mode](docs/screenshots/screenshot-analysis.png)
 
 ### Configuring LLM Providers
 
@@ -151,6 +169,8 @@ Navigate to [http://localhost:3000](http://localhost:3000)
 4. **Enter API Key** (for cloud providers): Enter your API key and click Save.
 
 5. **Test Connection**: Click "Test Connection" to verify it works.
+
+![Settings Dialog](docs/screenshots/screenshot-settings.png)
 
 ## Using Ollama (Free, Local AI)
 
