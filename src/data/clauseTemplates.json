@@ -1,0 +1,158 @@
+{
+  "sections": [
+    {
+      "id": "general",
+      "title": "General Indemnification Obligation",
+      "requiredComponents": ["obligation", "triggers", "scope"],
+      "subsections": [
+        {
+          "id": "general_main",
+          "title": "Indemnification",
+          "template": "{{directionality}} {{obligation}} the Indemnified Party and {{coveredPersons}} from and against {{scope}} arising out of or relating to {{triggers}}.",
+          "sourceComponents": ["directionality", "obligation", "coveredPersons", "scope", "triggers"]
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "title": "Intellectual Property Indemnification",
+      "requiredComponents": ["ip.rightsCovered"],
+      "subsections": [
+        {
+          "id": "ip_main",
+          "title": "IP Indemnification",
+          "template": "Without limiting the foregoing, the Indemnifying Party {{obligation}} the Indemnified Party from and against any Losses arising out of any claim or proceeding alleging that {{ip.geoScope}} the Deliverable constitutes {{ip.infringementStandard}} of any {{ip.rightsCovered}}.",
+          "sourceComponents": ["obligation", "ip.geoScope", "ip.infringementStandard", "ip.rightsCovered"]
+        },
+        {
+          "id": "ip_exclusions",
+          "title": "IP Exclusions",
+          "template": "The obligations under this Section shall not apply {{ip.exclusions}}.",
+          "sourceComponents": ["ip.exclusions"]
+        },
+        {
+          "id": "ip_remediation",
+          "title": "IP Remediation",
+          "template": "In the event the Deliverable is, or in the Indemnifying Party's reasonable opinion is likely to become, the subject of a claim under this Section, {{ip.remediation}}.",
+          "sourceComponents": ["ip.remediation"]
+        },
+        {
+          "id": "ip_oss",
+          "title": "Open Source",
+          "template": "With respect to open-source software components included in the Deliverable, {{ip.openSource}}.",
+          "sourceComponents": ["ip.openSource"]
+        },
+        {
+          "id": "ip_damages",
+          "title": "IP Damages",
+          "template": "The IP indemnification obligations hereunder shall cover {{ip.damages}}.",
+          "sourceComponents": ["ip.damages"]
+        }
+      ]
+    },
+    {
+      "id": "procedure",
+      "title": "Notice and Procedure",
+      "requiredComponents": ["notice"],
+      "subsections": [
+        {
+          "id": "procedure_notice",
+          "title": "Notice",
+          "template": "The Indemnified Party {{notice}}.",
+          "sourceComponents": ["notice"]
+        },
+        {
+          "id": "procedure_defense",
+          "title": "Defense Control",
+          "template": "With respect to the defense of any indemnified claim, {{defenseControl}}.",
+          "sourceComponents": ["defenseControl"]
+        },
+        {
+          "id": "procedure_settlement",
+          "title": "Settlement",
+          "template": "With respect to settlement of any indemnified claim, {{settlementConsent}}.",
+          "sourceComponents": ["settlementConsent"]
+        },
+        {
+          "id": "procedure_cooperation",
+          "title": "Cooperation",
+          "template": "The Indemnified Party shall reasonably cooperate with the Indemnifying Party in the defense of any claim, including providing documents, information, and access to personnel as reasonably requested, at the Indemnifying Party's expense.",
+          "sourceComponents": []
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Limitations",
+      "requiredComponents": ["cap"],
+      "subsections": [
+        {
+          "id": "limitations_cap",
+          "title": "Cap",
+          "template": "{{cap}}",
+          "sourceComponents": ["cap"]
+        },
+        {
+          "id": "limitations_survival",
+          "title": "Survival",
+          "template": "{{survival}}",
+          "sourceComponents": ["survival"]
+        },
+        {
+          "id": "limitations_exclusivity",
+          "title": "Exclusivity",
+          "template": "{{exclusivity}}",
+          "sourceComponents": ["exclusivity"]
+        }
+      ]
+    },
+    {
+      "id": "additional",
+      "title": "Additional Provisions",
+      "requiredComponents": [],
+      "subsections": [
+        {
+          "id": "additional_fault",
+          "title": "Contributory Fault",
+          "template": "{{contributoryFault}}",
+          "sourceComponents": ["contributoryFault"]
+        },
+        {
+          "id": "additional_mitigate",
+          "title": "Mitigation",
+          "template": "{{mitigate}}",
+          "sourceComponents": ["mitigate"]
+        },
+        {
+          "id": "additional_insurance",
+          "title": "Insurance",
+          "template": "{{insurance}}",
+          "sourceComponents": ["insurance"]
+        },
+        {
+          "id": "additional_subrogation",
+          "title": "Subrogation",
+          "template": "{{subrogation}}",
+          "sourceComponents": ["subrogation"]
+        }
+      ]
+    }
+  ],
+  "definedTerms": {
+    "Agreement": "this Agreement, including all exhibits, schedules, and amendments hereto",
+    "Deliverable": "the software, services, products, or other deliverables provided by the Indemnifying Party under this Agreement",
+    "Indemnified Party": "the party receiving indemnification under this Section",
+    "Indemnifying Party": "the party providing indemnification under this Section",
+    "Indemnified Persons": "the Indemnified Party and its affiliates, and their respective officers, directors, employees, and agents",
+    "Losses": "any and all losses, liabilities, damages, costs, and expenses (including reasonable attorneys' fees) as specified in this Section",
+    "Territory": "the geographic territory specified in this Agreement, or if none is specified, worldwide"
+  },
+  "conjunctionRules": {
+    "and": "and",
+    "or": "or",
+    "either_or": "either ... or",
+    "neither_nor": "neither ... nor",
+    "list_separator": ", ",
+    "list_final": ", and "
+  }
+}

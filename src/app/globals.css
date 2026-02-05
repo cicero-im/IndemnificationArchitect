@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --background: 15 23 42; /* surface-800 */
+  --foreground: 248 250 252; /* surface-50 */
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(30 41 59); /* surface-800 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(71 85 105); /* surface-600 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139); /* surface-500 */
+}
+
+/* Slider track gradient */
+.slider-track-gradient {
+  background: linear-gradient(to right,
+    rgb(59 130 246) 0%,    /* partyA - blue */
+    rgb(148 163 184) 50%,   /* surface-400 - neutral */
+    rgb(245 158 11) 100%    /* partyB - amber */
+  );
+}
+
+/* Risk badge colors */
+.risk-green {
+  @apply bg-risk-green/20 text-risk-green border-risk-green/30;
+}
+
+.risk-yellow {
+  @apply bg-risk-yellow/20 text-risk-yellow border-risk-yellow/30;
+}
+
+.risk-red {
+  @apply bg-risk-red/20 text-risk-red border-risk-red/30;
+}
+
+/* Shimmer animation for loading states */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(30 41 59) 0%,
+    rgb(51 65 85) 50%,
+    rgb(30 41 59) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Focus ring for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-partyA focus:ring-offset-2 focus:ring-offset-surface-900;
+}
+
+/* Accordion transition */
+.accordion-content {
+  overflow: hidden;
+}
+
+.accordion-content[data-state="open"] {
+  animation: slideDown 200ms ease-out;
+}
+
+.accordion-content[data-state="closed"] {
+  animation: slideUp 200ms ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Tooltip styles */
+.tooltip-content {
+  @apply bg-surface-700 text-surface-100 px-3 py-2 rounded-md text-sm shadow-lg z-50;
+  animation: fadeIn 150ms ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Dialog overlay */
+.dialog-overlay {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-40;
+  animation: overlayShow 150ms ease-out;
+}
+
+@keyframes overlayShow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dialog content */
+.dialog-content {
+  @apply fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface-800 rounded-lg shadow-xl z-50 p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto;
+  animation: contentShow 150ms ease-out;
+}
+
+@keyframes contentShow {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Clause text highlighting */
+.clause-segment {
+  @apply transition-colors duration-150;
+}
+
+.clause-segment:hover {
+  @apply bg-partyA/10 rounded;
+}
+
+.clause-segment.highlighted {
+  @apply bg-partyA/20 rounded;
+}
+
+/* Legal text formatting */
+.legal-text {
+  @apply font-serif leading-relaxed;
+}
+
+.legal-text p {
+  @apply mb-4;
+}
+
+.legal-text .section-number {
+  @apply font-bold;
+}
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-200 hover:border-surface-500 hover:shadow-lg;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-partyA text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-partyA-dark focus-ring;
+}
+
+.btn-secondary {
+  @apply bg-surface-700 text-surface-100 px-4 py-2 rounded-md font-medium transition-colors hover:bg-surface-600 focus-ring;
+}
+
+.btn-ghost {
+  @apply text-surface-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-surface-700 hover:text-surface-100 focus-ring;
+}
+
+/* Mode toggle */
+.mode-toggle {
+  @apply relative flex bg-surface-700 rounded-lg p-1;
+}
+
+.mode-toggle-option {
+  @apply relative z-10 px-4 py-2 text-sm font-medium transition-colors;
+}
+
+.mode-toggle-option[data-active="true"] {
+  @apply text-white;
+}
+
+.mode-toggle-option[data-active="false"] {
+  @apply text-surface-400 hover:text-surface-200;
+}
+
+.mode-toggle-indicator {
+  @apply absolute top-1 bottom-1 bg-partyA rounded-md transition-all duration-200;
+}
+
+/* Responsive utilities */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

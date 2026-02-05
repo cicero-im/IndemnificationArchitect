@@ -1,0 +1,1680 @@
+[
+  {
+    "id": "obligation",
+    "name": "Obligation Type",
+    "weight": 0.07,
+    "description": "The foundational verb(s) defining what the indemnifying party must do. Courts treat 'defend,' 'indemnify,' and 'hold harmless' as imposing three legally distinct duties.",
+    "category": "core",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Defend, indemnify, and hold harmless",
+        "shortLabel": "Defend + Indemnify + Hold Harmless",
+        "clauseFragment": "shall defend, indemnify, and hold harmless",
+        "partyAImpact": "Maximum protection. 'Defend' triggers at point of claim (not judgment), creating immediate duty to pay defense costs as incurred. Combined duties ensure Party A has no out-of-pocket exposure at any stage.",
+        "partyBImpact": "Highest exposure. Must fund defense of even frivolous claims immediately upon notice. Defense costs in patent litigation average $2-5M through trial. The 'defend' duty is a performance obligation that may not be subject to LOL caps.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "The 'defend' component is a performance obligation, not a damages liability. Standard LOL clauses may not apply to defense cost obligations. Consider a separate performance obligation cap.",
+        "interactionIds": [
+          "int_uncapped_defense",
+          "int_procedural_trap",
+          "int_performance_obligation"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Indemnify and hold harmless",
+        "shortLabel": "Indemnify + Hold Harmless",
+        "clauseFragment": "shall indemnify and hold harmless",
+        "partyAImpact": "Strong protection for losses but no affirmative duty from Party B to conduct or fund a defense. Party A must retain its own counsel and seek reimbursement.",
+        "partyBImpact": "No immediate cash-flow hit from defense costs. Reimbursement obligation triggered only when losses are quantified.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_procedural_trap"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Indemnify only",
+        "shortLabel": "Indemnify Only",
+        "clauseFragment": "shall indemnify",
+        "partyAImpact": "Pure reimbursement mechanism. Party A bears all defense costs, manages its own litigation, and can only recover losses after they are finalized.",
+        "partyBImpact": "Maximum timing control. No obligation to spend until losses are determined. Can challenge the reasonableness of Party A's claimed losses.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Hold harmless only",
+        "shortLabel": "Hold Harmless Only",
+        "clauseFragment": "shall hold harmless",
+        "partyAImpact": "Ambiguous protection. Courts are split on whether 'hold harmless' is synonymous with 'indemnify' or narrower. The ambiguity generally disfavors the party seeking protection.",
+        "partyBImpact": "Favorable ambiguity. If challenged, Party B can argue the narrower interpretation.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Best/reasonable efforts to compensate",
+        "shortLabel": "Best Efforts",
+        "clauseFragment": "shall use commercially reasonable efforts to compensate",
+        "partyAImpact": "Aspirational, not absolute. 'Commercially reasonable efforts' gives Party B significant latitude and makes enforcement extremely difficult.",
+        "partyBImpact": "Maximum flexibility. The standard is subjective and highly deferential.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "triggers",
+    "name": "Trigger Events",
+    "weight": 0.12,
+    "description": "The specific events, acts, or circumstances that give rise to the indemnification obligation. Breach-based triggers can bypass liability caps if indemnification is excluded from the LOL.",
+    "category": "core",
+    "parentId": null,
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Any claim arising out of or relating to the Agreement",
+        "shortLabel": "Any Claim (Broadest)",
+        "clauseFragment": "any and all claims, demands, losses, damages, liabilities, costs, and expenses (including reasonable attorneys' fees) arising out of or relating to this Agreement",
+        "partyAImpact": "Maximum scope. 'Arising out of or relating to' is the broadest nexus language recognized by courts, capturing any connection however attenuated.",
+        "partyBImpact": "Broadest exposure. Every claim with any connection to the Agreement falls within indemnification scope.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Broadest possible trigger creates maximum escape hatch potential when combined with uncapped indemnification. Breach-of-contract damages flow through indemnification rather than general liability.",
+        "interactionIds": [
+          "int_cap_bypass",
+          "int_declining_cap"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Claims arising from breach of any reps, warranties, or covenants",
+        "shortLabel": "Breach of Reps/Warranties/Covenants",
+        "clauseFragment": "any and all claims arising from any breach of any representation, warranty, or covenant made by the Indemnifying Party under this Agreement",
+        "partyAImpact": "Broad protection covering all contractual commitments. Any breach triggers indemnification.",
+        "partyBImpact": "Significant exposure. Breach-based trigger can bypass liability caps if indemnification is excluded from LOL.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Breach-based trigger bypasses liability caps if indemnification is excluded from LOL.",
+        "interactionIds": [
+          "int_cap_bypass",
+          "int_declining_cap"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Claims arising from breach of specified reps or warranties",
+        "shortLabel": "Specified Reps Only",
+        "clauseFragment": "any and all claims arising from any breach of the representations and warranties set forth in Sections [X] and [Y] of this Agreement",
+        "partyAImpact": "Targeted protection limited to specified provisions. Narrows scope to most critical commitments.",
+        "partyBImpact": "More limited exposure than full breach-based triggers. Still breach-based, so cap bypass concern remains.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Still breach-based but narrowed to specified provisions. Cap bypass concern reduced but not eliminated.",
+        "interactionIds": [
+          "int_cap_bypass",
+          "int_declining_cap"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "Third-party claims from negligence or willful misconduct",
+        "shortLabel": "Negligence / Willful Misconduct",
+        "clauseFragment": "any third-party claims arising from the negligence or willful misconduct of the Indemnifying Party",
+        "partyAImpact": "Fault-based protection. Requires proving a standard of care was breached, not just that a contractual commitment was unmet.",
+        "partyBImpact": "Narrower exposure. No indemnification for breach of contract alone—fault must be proven.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "Fault-based triggers don't create the same liability cap bypass mechanism.",
+        "interactionIds": [
+          "int_remedy_gap",
+          "int_direct_claim_gap"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Third-party claims from gross negligence or willful misconduct",
+        "shortLabel": "Gross Negligence / Willful Misconduct",
+        "clauseFragment": "any third-party claims arising from the gross negligence or willful misconduct of the Indemnifying Party",
+        "partyAImpact": "Elevated fault standard. Ordinary negligence does not trigger indemnification.",
+        "partyBImpact": "Significantly narrower exposure. Note: some jurisdictions do not recognize a distinct 'gross negligence' standard.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_remedy_gap",
+          "int_direct_claim_gap"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "Third-party claims from willful misconduct or fraud only",
+        "shortLabel": "Willful Misconduct / Fraud Only",
+        "clauseFragment": "any third-party claims arising solely from the willful misconduct or fraud of the Indemnifying Party",
+        "partyAImpact": "Narrowest fault-based protection. Only intentional wrongdoing triggers indemnification.",
+        "partyBImpact": "Minimal exposure. Accidents, negligence, and even gross negligence do not trigger indemnification.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_remedy_gap",
+          "int_direct_claim_gap"
+        ]
+      },
+      {
+        "index": 6,
+        "label": "Third-party claims from material breach, subject to cure period",
+        "shortLabel": "Material Breach + Cure",
+        "clauseFragment": "any third-party claims arising from a material breach of this Agreement by the Indemnifying Party, provided that the Indemnified Party has provided written notice of such breach and the Indemnifying Party has failed to cure such breach within thirty (30) days of receipt of such notice",
+        "partyAImpact": "Balanced protection with cure opportunity. Party B has chance to fix issues before indemnification kicks in.",
+        "partyBImpact": "Favorable cure period provides opportunity to avoid indemnification exposure by remedying the breach.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "scope",
+    "name": "Scope of Covered Losses",
+    "weight": 0.11,
+    "description": "What categories of loss the indemnification covers when triggered. The inclusion or exclusion of consequential damages is often the highest-value negotiation point.",
+    "category": "core",
+    "parentId": null,
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "All losses including consequential, special, punitive & attorneys' fees",
+        "shortLabel": "All Damages (Kitchen Sink)",
+        "clauseFragment": "all losses, liabilities, damages (including consequential, special, incidental, and punitive damages), costs, and expenses (including reasonable attorneys' fees and costs of investigation)",
+        "partyAImpact": "Maximum recovery scope. Can recover all categories of damages including consequential (lost profits, lost business) which often dwarf direct damages by 10-100x.",
+        "partyBImpact": "Maximum exposure. Consequential damages are often uncapped and can far exceed direct damages. Punitive damages are uninsurable in most jurisdictions.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "When combined with LOL that excludes consequential 'except for indemnification,' this becomes the sole pathway to consequential damage recovery.",
+        "interactionIds": [
+          "int_consequential_pathway"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Losses, damages, costs & attorneys' fees (excluding consequential/punitive)",
+        "shortLabel": "Direct + Legal Fees",
+        "clauseFragment": "all losses, liabilities, direct damages, costs, and expenses (including reasonable attorneys' fees), excluding any consequential, special, incidental, or punitive damages",
+        "partyAImpact": "Strong protection for direct losses and legal fees. Consequential and punitive damages excluded limits maximum recovery.",
+        "partyBImpact": "Exposure capped at direct damages plus legal fees. Consequential exclusion significantly limits maximum exposure.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Third-party consequential damages (their lost profits) may still flow through as 'direct' to the indemnitee.",
+        "interactionIds": [
+          "int_consequential_pathway"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Direct losses, reasonable out-of-pocket costs & attorneys' fees",
+        "shortLabel": "Direct + OOP + Legal Fees",
+        "clauseFragment": "direct losses, reasonable and documented out-of-pocket costs, and reasonable attorneys' fees actually incurred",
+        "partyAImpact": "Balanced protection. Covers actual losses and legal fees. 'Reasonable' and 'documented' standards provide some limitation.",
+        "partyBImpact": "Moderate exposure limited to documented, reasonable amounts. Can challenge reasonableness of claimed losses.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Direct losses and reasonable out-of-pocket costs (no attorneys' fees)",
+        "shortLabel": "Direct + OOP",
+        "clauseFragment": "direct losses and reasonable documented out-of-pocket costs, excluding attorneys' fees and costs of defense",
+        "partyAImpact": "Limited protection. Each party bears its own legal fees, which can be substantial in IP litigation ($2-5M through trial).",
+        "partyBImpact": "Reduced exposure. No obligation to reimburse legal fees significantly limits total potential liability.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Reasonable documented out-of-pocket costs only",
+        "shortLabel": "Documented OOP Only",
+        "clauseFragment": "reasonable documented out-of-pocket costs directly attributable to the indemnified claim",
+        "partyAImpact": "Narrow protection limited to actual out-of-pocket expenditures. Does not cover broader 'damages.'",
+        "partyBImpact": "Minimal exposure. Must be documented, reasonable, and directly attributable. Easily challenged.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 5,
+        "label": "Direct damages only, excluding attorneys' fees and costs of defense",
+        "shortLabel": "Direct Only (Narrowest)",
+        "clauseFragment": "direct damages only, expressly excluding any consequential, special, incidental, or punitive damages, and excluding attorneys' fees, expert fees, and costs of defense",
+        "partyAImpact": "Minimal protection. Only covers direct damages; Party A bears all litigation costs regardless of outcome.",
+        "partyBImpact": "Minimum exposure. No legal fee exposure significantly limits total potential liability.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "directionality",
+    "name": "Directionality",
+    "weight": 0.035,
+    "description": "Who indemnifies whom. Determines whether the indemnification obligation flows one way or is mutual.",
+    "category": "core",
+    "parentId": null,
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Unilateral: B → A only",
+        "shortLabel": "B → A Only",
+        "clauseFragment": "Party B shall indemnify Party A",
+        "partyAImpact": "Maximum protection. Receives indemnification without providing any in return.",
+        "partyBImpact": "Maximum burden. Provides indemnification without any reciprocal protection.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Mutual, asymmetric favoring A",
+        "shortLabel": "Mutual (A-Favored)",
+        "clauseFragment": "Each party shall indemnify the other, provided that Party B's indemnification obligations shall be broader in scope as set forth herein",
+        "partyAImpact": "Strong protection. Mutual structure but A's coverage is broader (e.g., higher caps, broader triggers).",
+        "partyBImpact": "Provides broader indemnification than received. Asymmetric but mutual creates some reciprocal protection.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Mutual and symmetric",
+        "shortLabel": "Mutual (Symmetric)",
+        "clauseFragment": "Each party shall indemnify the other party",
+        "partyAImpact": "Balanced protection. Receives same indemnification coverage as provides.",
+        "partyBImpact": "Balanced burden. Provides same indemnification coverage as receives.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Mutual, asymmetric favoring B",
+        "shortLabel": "Mutual (B-Favored)",
+        "clauseFragment": "Each party shall indemnify the other, provided that Party A's indemnification obligations shall be broader in scope as set forth herein",
+        "partyAImpact": "Reduced protection. Provides broader indemnification than receives.",
+        "partyBImpact": "Favorable asymmetry. Receives broader coverage than provides.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Unilateral: A → B only",
+        "shortLabel": "A → B Only",
+        "clauseFragment": "Party A shall indemnify Party B",
+        "partyAImpact": "No protection received. Provides indemnification without any in return.",
+        "partyBImpact": "Maximum protection. Receives indemnification without providing any.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "notice",
+    "name": "Notice Requirements",
+    "weight": 0.05,
+    "description": "Conditions regarding timing and form of notice the indemnitee must provide. Strict notice requirements can functionally weaken even robust indemnification obligations.",
+    "category": "procedure",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Prompt notice; failure excused except to extent of actual prejudice",
+        "shortLabel": "Prejudice Standard",
+        "clauseFragment": "shall provide prompt written notice of any claim; provided, however, that any delay or failure to provide such notice shall not relieve the Indemnifying Party of its obligations hereunder except to the extent the Indemnifying Party is actually prejudiced by such delay or failure",
+        "partyAImpact": "Most protective notice standard. Even late notice doesn't eliminate the obligation—it only reduces it to the extent Party B was actually harmed. Burden of proving prejudice falls on indemnitor.",
+        "partyBImpact": "Least favorable. Cannot escape indemnification merely because of late notice; must prove actual prejudice from the delay.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Prompt written notice; failure excused except to extent of material prejudice",
+        "shortLabel": "Material Prejudice Standard",
+        "clauseFragment": "shall provide prompt written notice of any claim; provided, however, that any delay or failure to provide such notice shall not relieve the Indemnifying Party of its obligations hereunder except to the extent the Indemnifying Party is materially prejudiced by such delay or failure",
+        "partyAImpact": "Strong protection. 'Material' prejudice is a higher bar than 'actual' prejudice—minor delays excused.",
+        "partyBImpact": "Must demonstrate material (not just actual) prejudice to reduce obligations. Higher burden of proof.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Written notice within 30 days of becoming aware",
+        "shortLabel": "30-Day Notice",
+        "clauseFragment": "shall provide written notice of any claim within thirty (30) days after becoming aware of such claim",
+        "partyAImpact": "Reasonable notice period. 30 days provides adequate time to evaluate and route claims internally.",
+        "partyBImpact": "Moderate deadline. 30 days is generally sufficient to manage claims without creating trap opportunities.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Written notice within 15 days of becoming aware",
+        "shortLabel": "15-Day Notice",
+        "clauseFragment": "shall provide written notice of any claim within fifteen (15) days after becoming aware of such claim",
+        "partyAImpact": "Tighter deadline. 15 days requires efficient internal claim processing but is generally manageable.",
+        "partyBImpact": "Shorter deadline increases chance of missed notice, potentially reducing exposure.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "15-day notice period may create timing pressure that increases risk of procedural default.",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Written notice within 10 business days; time is of the essence",
+        "shortLabel": "10-Day (Time of Essence)",
+        "clauseFragment": "shall provide written notice of any claim within ten (10) business days after becoming aware of such claim; time is of the essence with respect to such notice",
+        "partyAImpact": "Strict deadline. 'Time is of the essence' transforms the deadline from a guideline into a strict condition precedent.",
+        "partyBImpact": "Favorable strict deadline. Courts interpret 'time of the essence' as requiring exact compliance.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Time of the essence language makes exact compliance required. Risk of forfeiture for technical non-compliance.",
+        "interactionIds": [
+          "int_procedural_trap"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "Written notice within 10 business days; failure = complete forfeiture",
+        "shortLabel": "10-Day + Full Forfeiture",
+        "clauseFragment": "shall provide written notice of any claim within ten (10) business days after becoming aware of such claim; failure to provide such notice within such period shall result in complete forfeiture of the Indemnified Party's rights under this Section",
+        "partyAImpact": "Harshest notice requirement. Any failure to meet the deadline—even by one day—eliminates entire indemnification rights regardless of merits.",
+        "partyBImpact": "Most favorable. Single missed deadline eliminates all exposure regardless of the merits of the underlying claim.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Complete forfeiture for missed deadline creates a procedural trap that can nullify substantive rights.",
+        "interactionIds": [
+          "int_procedural_trap"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "defenseControl",
+    "name": "Defense Control",
+    "weight": 0.05,
+    "description": "Who controls the defense of indemnified claims. Defense control determines who selects counsel, sets strategy, and makes day-to-day litigation decisions.",
+    "category": "procedure",
+    "parentId": null,
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Indemnitee controls defense; indemnitor reimburses costs",
+        "shortLabel": "A Controls, B Pays",
+        "clauseFragment": "the Indemnified Party shall have the right to control the defense of any claim, including selection of counsel, and the Indemnifying Party shall reimburse all reasonable defense costs as incurred",
+        "partyAImpact": "Maximum control. Selects counsel, sets strategy, controls all litigation decisions while Party B pays.",
+        "partyBImpact": "Pays for defense but has no control over costs or strategy. Cannot influence decisions that affect ultimate liability.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_performance_obligation"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Indemnitee controls defense with indemnitor's right to participate",
+        "shortLabel": "A Controls, B Participates",
+        "clauseFragment": "the Indemnified Party shall control the defense of any claim, with the Indemnifying Party having the right to participate in such defense at its own expense",
+        "partyAImpact": "Strong control. Makes all decisions but Party B has visibility into the defense.",
+        "partyBImpact": "Can observe and participate but cannot direct strategy. Participation at own expense limits influence.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_performance_obligation"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Indemnitor controls with indemnitee's consent to defense strategy",
+        "shortLabel": "B Controls + A Consent",
+        "clauseFragment": "the Indemnifying Party shall control the defense of any claim, subject to the Indemnified Party's consent (not to be unreasonably withheld) to the overall defense strategy and selection of counsel",
+        "partyAImpact": "Balanced approach. Party B controls but A retains veto over key decisions. 'Not unreasonably withheld' prevents abuse.",
+        "partyBImpact": "Controls defense but must obtain consent on strategy and counsel. Reasonable safeguard for both parties.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Indemnitor controls with indemnitee's right to participate at own expense",
+        "shortLabel": "B Controls, A Participates (Own Cost)",
+        "clauseFragment": "the Indemnifying Party shall have sole control of the defense of any claim; the Indemnified Party may participate in such defense at its own expense but shall have no right to direct or control the defense",
+        "partyAImpact": "Limited influence. Can observe but cannot affect strategy. Participation at own cost is often functionally meaningless.",
+        "partyBImpact": "Full control over defense. Party A's 'participation' is largely ceremonial—cannot influence decisions.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Party B may be incentivized to minimize spend in ways that don't align with Party A's interests.",
+        "interactionIds": [
+          "int_settlement_estoppel"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Indemnitor has sole and absolute control of defense",
+        "shortLabel": "B Sole Control",
+        "clauseFragment": "the Indemnifying Party shall have sole and absolute control of the defense of any claim, including all decisions regarding strategy, settlement, and the conduct of litigation",
+        "partyAImpact": "No control. Party B can make strategic decisions creating estoppel, admit facts, or establish adverse precedent.",
+        "partyBImpact": "Complete control. Can make all decisions without input from Party A, including admissions that may affect other matters.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Sole control allows Party B to make decisions (including admissions) that may create collateral estoppel.",
+        "interactionIds": [
+          "int_settlement_estoppel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "settlementConsent",
+    "name": "Settlement Consent",
+    "weight": 0.045,
+    "description": "Whether the indemnitee must approve settlements. Settlements can include non-monetary terms: injunctions, admissions of liability, licensing restrictions, and covenants not to sue.",
+    "category": "procedure",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Indemnitor shall not settle without indemnitee's prior written consent (not unreasonably withheld)",
+        "shortLabel": "Consent Required (NTRUW)",
+        "clauseFragment": "the Indemnifying Party shall not settle any claim without the prior written consent of the Indemnified Party, such consent not to be unreasonably withheld, conditioned, or delayed",
+        "partyAImpact": "Strong settlement control. Can block unreasonable settlements but 'not unreasonably withheld' prevents blocking reasonable ones.",
+        "partyBImpact": "Must obtain consent but cannot be unreasonably denied. Standard commercial formulation balancing both interests.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Consent required for non-monetary terms; monetary-only settlements permitted without consent if they include full release",
+        "shortLabel": "Consent for Non-Monetary Only",
+        "clauseFragment": "the Indemnifying Party may settle any claim without consent if the settlement: (i) involves only monetary payment by the Indemnifying Party, (ii) includes a complete release of the Indemnified Party, and (iii) does not include any admission of liability or wrongdoing by the Indemnified Party; all other settlements require the Indemnified Party's prior written consent",
+        "partyAImpact": "Balanced approach. Protects against non-monetary terms (injunctions, admissions) while allowing efficient resolution of monetary-only claims.",
+        "partyBImpact": "Can resolve monetary claims efficiently. Must seek consent for settlements with broader implications.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Indemnitor may settle without consent if settlement includes full release and no admission of liability by indemnitee",
+        "shortLabel": "Full Release + No Admission",
+        "clauseFragment": "the Indemnifying Party may settle any claim without consent if such settlement includes a full and complete release of the Indemnified Party and does not include any admission of liability or wrongdoing by the Indemnified Party",
+        "partyAImpact": "Moderate protection. Protected from admissions but Party B can accept injunctions or other non-monetary terms without consent.",
+        "partyBImpact": "Broad settlement discretion. Can settle on any terms that don't admit Party A's liability, including injunctions.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Party B can accept injunctions (e.g., stop using software) without Party A's consent.",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Indemnitor may settle without consent if settlement includes full release (admission permitted)",
+        "shortLabel": "Full Release (Admission Permitted)",
+        "clauseFragment": "the Indemnifying Party may settle any claim without consent if such settlement includes a full and complete release of the Indemnified Party",
+        "partyAImpact": "Weak protection. Party B can admit liability on Party A's behalf, potentially creating collateral estoppel in related matters.",
+        "partyBImpact": "Broad discretion including ability to make admissions. Can settle one claim in ways that affect Party A's position in other matters.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Admission of liability by Party B can create collateral estoppel affecting Party A in related litigation.",
+        "interactionIds": [
+          "int_settlement_estoppel"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Indemnitor has sole discretion to settle on any terms",
+        "shortLabel": "Sole Discretion",
+        "clauseFragment": "the Indemnifying Party shall have sole and absolute discretion to settle any claim on such terms as it deems appropriate",
+        "partyAImpact": "No settlement control. Party B can accept any terms—injunctions, admissions, licensing restrictions—without Party A's input.",
+        "partyBImpact": "Complete settlement freedom. Can resolve claims in any manner, including terms that harm Party A's other interests.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Complete settlement discretion allows Party B to agree to terms (admissions, injunctions) that seriously harm Party A.",
+        "interactionIds": [
+          "int_settlement_estoppel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cap",
+    "name": "Limitation and Cap",
+    "weight": 0.16,
+    "description": "Whether the indemnification obligation is subject to financial limits. This is the highest-weighted component because caps are the single largest determinant of actual financial exposure.",
+    "category": "limitation",
+    "parentId": null,
+    "defaultPosition": 3,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Unlimited; expressly excluded from LOL",
+        "shortLabel": "Unlimited (LOL Excluded)",
+        "clauseFragment": "The indemnification obligations under this Section shall not be subject to any limitation of liability set forth in this Agreement and shall be unlimited in amount",
+        "partyAImpact": "Maximum protection. No limit on recovery under indemnification regardless of other contractual caps.",
+        "partyBImpact": "Maximum exposure. Indemnification obligations have no ceiling and are not reduced by payments under other provisions.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Uncapped indemnification excluded from LOL creates unlimited exposure and incentivizes characterizing all claims as falling within indemnification triggers.",
+        "interactionIds": [
+          "int_cap_bypass",
+          "int_consequential_pathway",
+          "int_uncapped_defense",
+          "int_permanent_exposure",
+          "int_characterization_incentive",
+          "int_enhanced_damages"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Separate super-cap (2-3x general cap)",
+        "shortLabel": "Super-Cap (2-3x)",
+        "clauseFragment": "The aggregate liability of the Indemnifying Party under this Section shall not exceed [2-3x] times the general limitation of liability set forth in Section [X] (the 'Indemnification Cap'), and such Indemnification Cap shall be separate from and in addition to the general limitation of liability",
+        "partyAImpact": "Strong protection. Higher cap than general liability with dedicated capacity for indemnification.",
+        "partyBImpact": "Elevated but bounded exposure. Super-cap provides limit while acknowledging indemnification risk is higher.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Super-cap still creates elevated exposure compared to general LOL.",
+        "interactionIds": [
+          "int_consequential_pathway",
+          "int_permanent_exposure"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Separate cap equal to general LOL",
+        "shortLabel": "Separate Cap (Equal to LOL)",
+        "clauseFragment": "The aggregate liability of the Indemnifying Party under this Section shall not exceed the amount set forth in the general limitation of liability in Section [X] (the 'Indemnification Cap'), and such Indemnification Cap shall be separate from and in addition to the general limitation of liability",
+        "partyAImpact": "Good protection. Indemnification has its own dedicated capacity equal to general LOL.",
+        "partyBImpact": "Bounded exposure. Total potential exposure is 2x general LOL (general + indemnification), but each has its own limit.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Subject to general LOL (shared pool)",
+        "shortLabel": "General LOL (Shared Pool)",
+        "clauseFragment": "The indemnification obligations under this Section shall be subject to and included within the general limitation of liability set forth in Section [X]",
+        "partyAImpact": "Moderate protection. Indemnification and all other liability compete for the same cap—large indemnification payout consumes capacity for other claims.",
+        "partyBImpact": "Single bounded exposure. Total liability across all provisions capped at general LOL amount.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_performance_obligation"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Specific sub-cap below general LOL",
+        "shortLabel": "Sub-Cap (Below LOL)",
+        "clauseFragment": "The aggregate liability of the Indemnifying Party under this Section shall not exceed $[X] (the 'Indemnification Sub-Cap'), which amount is less than and included within the general limitation of liability",
+        "partyAImpact": "Limited protection. Indemnification capped at lower level than general liability.",
+        "partyBImpact": "Reduced exposure. Indemnification claims limited to sub-cap even when general LOL would allow more.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_insurance_gap"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "Declining cap (reduced annually)",
+        "shortLabel": "Declining Cap",
+        "clauseFragment": "The aggregate liability of the Indemnifying Party under this Section shall not exceed: (i) during Year 1, $[X]; (ii) during Year 2, $[0.8X]; (iii) during Year 3, $[0.6X]; (iv) during Year 4, $[0.4X]; and (v) thereafter, $[0.2X]",
+        "partyAImpact": "Diminishing protection. Cap decreases annually, potentially leaving minimal coverage in later years when patent claims often surface.",
+        "partyBImpact": "Decreasing exposure over time. Most common in M&A where risk of latent claims decreases as time passes.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Declining cap combined with breach triggers creates perverse incentive: decreasing cost of breaching over time.",
+        "interactionIds": [
+          "int_declining_cap",
+          "int_insurance_gap"
+        ]
+      },
+      {
+        "index": 6,
+        "label": "Aggregate cap tied to fees paid + per-incident sub-limit",
+        "shortLabel": "Fee-Based + Per-Incident",
+        "clauseFragment": "The aggregate liability of the Indemnifying Party under this Section shall not exceed the total fees paid by the Indemnified Party under this Agreement during the twelve (12) months preceding the claim, with a per-incident sub-limit of $[X]",
+        "partyAImpact": "Variable protection. Cap tied to contract value—higher fees mean higher protection.",
+        "partyBImpact": "Proportional exposure. Liability scales with contract value. Per-incident limit prevents single claim from consuming entire cap.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_insurance_gap"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "survival",
+    "name": "Survival Period",
+    "weight": 0.035,
+    "description": "How long indemnification obligations persist after termination. Patent claims routinely surface 3-5+ years after product deployment.",
+    "category": "limitation",
+    "parentId": null,
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Indefinite / perpetual",
+        "shortLabel": "Perpetual",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement indefinitely",
+        "partyAImpact": "Maximum protection. Indemnification available regardless of when claims arise.",
+        "partyBImpact": "Permanent contingent liability that can never be fully reserved against or closed from accounting perspective.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Indefinite survival creates permanent contingent liability affecting M&A valuation and insurance availability.",
+        "interactionIds": [
+          "int_permanent_exposure"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "Applicable statute of limitations + 1-2 years",
+        "shortLabel": "SOL + Buffer",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement for a period equal to the longest applicable statute of limitations for any claim covered hereby, plus two (2) years",
+        "partyAImpact": "Comprehensive protection. Covers full period during which claims can legally be brought plus buffer for notice and processing.",
+        "partyBImpact": "Bounded but lengthy exposure. Tracks legal risk period. For patent claims (6-year lookback), could mean 8+ years of survival.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "5 years after termination",
+        "shortLabel": "5 Years",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement for a period of five (5) years",
+        "partyAImpact": "Strong protection. 5 years covers most patent claim surfacing window (though some may arise later).",
+        "partyBImpact": "Reasonable bounded exposure. 5 years is sufficient for most latent claims to surface.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "3 years after termination",
+        "shortLabel": "3 Years",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement for a period of three (3) years",
+        "partyAImpact": "Moderate protection. May expire before patent claims surface (patent applications pending 22+ months, then 6-year lookback).",
+        "partyBImpact": "Moderate bounded exposure. 3 years allows some latent claims but cuts off long-tail risk.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "3-year survival may expire before patent claims surface given average 22-month pendency plus filing/assertion delay.",
+        "interactionIds": [
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "1-2 years after termination",
+        "shortLabel": "1-2 Years",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement for a period of [one/two] year(s)",
+        "partyAImpact": "Limited protection. Likely insufficient for IP claims which routinely surface 3-5+ years after deployment.",
+        "partyBImpact": "Short bounded exposure. Most claims must surface quickly or lose indemnification coverage.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Short survival creates significant gap for IP claims, especially patents.",
+        "interactionIds": [
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "6-12 months or no survival",
+        "shortLabel": "Minimal / None",
+        "clauseFragment": "The indemnification obligations under this Section shall survive termination or expiration of this Agreement for a period of [six (6) / twelve (12)] months [or: shall not survive termination or expiration of this Agreement]",
+        "partyAImpact": "Minimal protection. Effectively no coverage for latent claims that surface after brief period.",
+        "partyBImpact": "Minimal exposure. Most meaningful claims arise after this period expires.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Minimal survival renders indemnification largely illusory for IP and other latent claims.",
+        "interactionIds": [
+          "int_survival_patent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exclusivity",
+    "name": "Exclusivity of Remedy",
+    "weight": 0.05,
+    "description": "Whether indemnification is the sole remedy or in addition to other rights. When indemnification is exclusive and uncapped, it creates strong characterization incentives.",
+    "category": "limitation",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "In addition to all other rights and remedies",
+        "shortLabel": "Non-Exclusive (Cumulative)",
+        "clauseFragment": "The indemnification obligations under this Section are in addition to, and not in lieu of, any other rights and remedies the Indemnified Party may have under this Agreement, at law, or in equity",
+        "partyAImpact": "Maximum flexibility. Can pursue indemnification and any other available remedies. No claim characterization needed.",
+        "partyBImpact": "Broadest potential exposure. Party A can stack indemnification with other remedies.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Exclusive for third-party claims; other remedies for direct claims",
+        "shortLabel": "Split Regime",
+        "clauseFragment": "With respect to third-party claims, the indemnification obligations under this Section shall be the exclusive remedy of the Indemnified Party; for direct claims between the parties, all other rights and remedies shall remain available",
+        "partyAImpact": "Balanced approach. Indemnification is the path for third-party claims; general contract remedies available for direct claims.",
+        "partyBImpact": "Clear separation. Third-party claim exposure in indemnification; direct claim exposure in general liability.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Exclusive for covered matters",
+        "shortLabel": "Exclusive (Covered Matters)",
+        "clauseFragment": "With respect to all matters covered by this Section, the indemnification obligations shall be the exclusive remedy of the Indemnified Party",
+        "partyAImpact": "Limited to indemnification. Cannot pursue other remedies for matters within indemnification scope.",
+        "partyBImpact": "Bounded exposure. All claims relating to covered matters flow through indemnification with its terms and limits.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Exclusive remedy creates risk of remedy gap if triggers are narrow and claims don't qualify.",
+        "interactionIds": [
+          "int_remedy_gap",
+          "int_characterization_incentive",
+          "int_direct_claim_gap"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "Sole and exclusive remedy for all claims under Agreement",
+        "shortLabel": "Sole Remedy (Everything)",
+        "clauseFragment": "The indemnification obligations under this Section shall constitute the sole and exclusive remedy of the Indemnified Party for any and all claims arising out of or relating to this Agreement",
+        "partyAImpact": "Indemnification-only recovery. No other contractual remedies available. All claims must flow through indemnification framework.",
+        "partyBImpact": "Single exposure path. All claims are channeled through indemnification with its caps and procedures.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Sole remedy for all claims can create significant remedy gaps depending on trigger scope.",
+        "interactionIds": [
+          "int_remedy_gap",
+          "int_characterization_incentive",
+          "int_direct_claim_gap"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coveredPersons",
+    "name": "Covered Persons / Protected Parties",
+    "weight": 0.025,
+    "description": "Who receives the benefit of indemnification. Broader covered persons creates broader exposure for the indemnitor.",
+    "category": "supporting",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Indemnitee, affiliates, and their respective officers, directors, employees, agents, successors, assigns, and customers",
+        "shortLabel": "Broadest (Inc. Customers)",
+        "clauseFragment": "the Indemnified Party, its affiliates, and their respective officers, directors, employees, agents, successors, assigns, and customers (collectively, 'Indemnified Persons')",
+        "partyAImpact": "Maximum coverage. Protection extends to downstream customers—particularly important for B2B software resold to end users.",
+        "partyBImpact": "Broadest exposure. Must indemnify unknown third parties (Party A's customers) over whom it has no control.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Customer coverage creates exposure to unknown parties with potentially unlimited claims.",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Indemnitee, affiliates, and their respective officers, directors, employees, and agents",
+        "shortLabel": "Standard Broad",
+        "clauseFragment": "the Indemnified Party, its affiliates, and their respective officers, directors, employees, and agents (collectively, 'Indemnified Persons')",
+        "partyAImpact": "Strong coverage. Protects the company, its related entities, and all individuals acting on their behalf.",
+        "partyBImpact": "Significant exposure to Party A's corporate family and personnel. Standard commercial formulation.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Indemnitee and its officers, directors, and employees",
+        "shortLabel": "Moderate",
+        "clauseFragment": "the Indemnified Party and its officers, directors, and employees",
+        "partyAImpact": "Moderate coverage. Protects the company and key personnel but not affiliates or agents.",
+        "partyBImpact": "More limited exposure. No obligation to affiliates, agents, or independent contractors.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Indemnitee only",
+        "shortLabel": "Narrow",
+        "clauseFragment": "the Indemnified Party",
+        "partyAImpact": "Narrow coverage. Only the contracting entity itself is protected—not affiliates, subsidiaries, or personnel.",
+        "partyBImpact": "Limited exposure. Only one entity covered; claims against Party A's personnel or affiliates not included.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Indemnitee only, in its capacity under the Agreement",
+        "shortLabel": "Narrowest",
+        "clauseFragment": "the Indemnified Party solely in its capacity as a party to this Agreement",
+        "partyAImpact": "Narrowest coverage. Only protects Party A for claims arising from its role under this specific agreement.",
+        "partyBImpact": "Minimum exposure. Claims against Party A in other capacities (e.g., as employer, property owner) excluded.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "contributoryFault",
+    "name": "Contributory Fault / Comparative Negligence",
+    "weight": 0.035,
+    "description": "How indemnitee's own fault affects indemnification rights. A contributory negligence bar combined with broad IP coverage can create circular arguments.",
+    "category": "supporting",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Not reduced by indemnitee fault (except willful misconduct/fraud)",
+        "shortLabel": "Near-Absolute",
+        "clauseFragment": "The indemnification obligations hereunder shall not be reduced, limited, or otherwise affected by any negligence or fault of the Indemnified Party, except to the extent any claim arises solely from the willful misconduct or fraud of the Indemnified Party",
+        "partyAImpact": "Maximum protection. Party A's own negligence doesn't reduce indemnification—only willful misconduct or fraud does.",
+        "partyBImpact": "Broad obligation. Must indemnify even when Party A's negligence contributed to the claim.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Reduced proportionally by indemnitee's degree of fault",
+        "shortLabel": "Comparative Fault",
+        "clauseFragment": "The indemnification obligations hereunder shall be reduced proportionally to the extent any claim arises from or is attributable to the negligence or fault of the Indemnified Party, as determined by a court of competent jurisdiction or mutual agreement of the parties",
+        "partyAImpact": "Fair allocation. Indemnification reduced proportionally based on Party A's share of fault—standard comparative negligence.",
+        "partyBImpact": "Proportional reduction. Only responsible for its share of fault, not Party A's contributory negligence.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "No indemnification if indemnitee's negligence contributed",
+        "shortLabel": "Contributory Negligence Bar",
+        "clauseFragment": "The indemnification obligations hereunder shall not apply to the extent any claim arises from or is contributed to by the negligence or fault of the Indemnified Party",
+        "partyAImpact": "Risky standard. Any contributory negligence can eliminate indemnification entirely—even if Party A was only 1% at fault.",
+        "partyBImpact": "Strong defense. Any Party A fault (even minor) provides complete defense to indemnification.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Contributory negligence bar combined with broad IP coverage creates circular argument: using the product 'contributes' to infringement.",
+        "interactionIds": [
+          "int_contrib_fault_ip"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "No indemnification if indemnitee's acts/omissions contributed in any way, including failure to mitigate",
+        "shortLabel": "Broadest Fault Defense",
+        "clauseFragment": "The indemnification obligations hereunder shall not apply if the Indemnified Party's acts, omissions, or failure to mitigate contributed in any way to the claim",
+        "partyAImpact": "Weakest protection. Even minor acts, omissions, or mitigation failures can eliminate all indemnification rights.",
+        "partyBImpact": "Maximum fault defense. Broad range of Party A conduct can serve as complete defense.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Extremely broad fault defense can render indemnification illusory in practice.",
+        "interactionIds": [
+          "int_contrib_fault_ip"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mitigate",
+    "name": "Duty to Mitigate",
+    "weight": 0.02,
+    "description": "What steps the indemnitee must take to minimize losses. Strict mitigation duties can limit recovery.",
+    "category": "supporting",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "No express duty; common law applies",
+        "shortLabel": "Default (Common Law)",
+        "clauseFragment": "[No express mitigation provision - common law duty to mitigate applies]",
+        "partyAImpact": "Default rule. Common law duty to mitigate applies, which generally requires reasonable steps but not extraordinary measures.",
+        "partyBImpact": "Standard mitigation defense available under common law—can argue Party A failed to mitigate to reduce exposure.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Commercially reasonable steps to mitigate",
+        "shortLabel": "Commercially Reasonable",
+        "clauseFragment": "The Indemnified Party shall take commercially reasonable steps to mitigate any losses for which indemnification is sought",
+        "partyAImpact": "Standard obligation. Must take reasonable mitigation steps consistent with industry practice.",
+        "partyBImpact": "Mitigation defense available if Party A didn't take commercially reasonable steps.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "All reasonable steps; failure reduces indemnification",
+        "shortLabel": "Reasonable + Reduction",
+        "clauseFragment": "The Indemnified Party shall take all reasonable steps to mitigate any losses for which indemnification is sought; failure to take such steps shall reduce the indemnification obligation proportionally to the losses that could have been avoided",
+        "partyAImpact": "Higher mitigation bar. 'All reasonable steps' is stricter than 'commercially reasonable.' Failure reduces recovery.",
+        "partyBImpact": "Proportional reduction for mitigation failures. Can reduce exposure based on avoidable losses.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Best efforts to mitigate; indemnitor not liable for avoidable losses",
+        "shortLabel": "Best Efforts + Exclusion",
+        "clauseFragment": "The Indemnified Party shall use best efforts to mitigate any losses for which indemnification is sought; the Indemnifying Party shall not be liable for any losses that could have been avoided through such mitigation efforts",
+        "partyAImpact": "Strictest mitigation standard. 'Best efforts' is the highest standard. Avoidable losses completely excluded.",
+        "partyBImpact": "Strong mitigation defense. Complete exclusion of avoidable losses, not just proportional reduction.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Best efforts mitigation combined with complete exclusion of avoidable losses can significantly limit recovery.",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "insurance",
+    "name": "Insurance Requirements",
+    "weight": 0.025,
+    "description": "Whether the indemnitor must maintain insurance backing the indemnification. No insurance requirement combined with low cap creates significant collection risk.",
+    "category": "supporting",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Specified coverages with minimums, additional insured, waiver of subrogation, annual evidence",
+        "shortLabel": "Full Insurance Backstop",
+        "clauseFragment": "The Indemnifying Party shall maintain: (a) commercial general liability insurance with limits of at least $[X] per occurrence and $[Y] aggregate; (b) professional liability/E&O insurance with limits of at least $[X]; (c) cyber liability insurance with limits of at least $[X]. The Indemnified Party shall be named as an additional insured on all liability policies. The Indemnifying Party shall provide certificates of insurance annually and shall provide thirty (30) days' prior written notice of any cancellation or material change.",
+        "partyAImpact": "Maximum insurance security. Specific coverage requirements, additional insured status, and ongoing verification.",
+        "partyBImpact": "Insurance cost and administrative burden. Must maintain specified coverages and provide ongoing evidence.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Commercially reasonable insurance, evidence upon request",
+        "shortLabel": "Industry Standard",
+        "clauseFragment": "The Indemnifying Party shall maintain commercially reasonable insurance coverage appropriate for its business and the obligations undertaken herein, and shall provide certificates of insurance upon request",
+        "partyAImpact": "Good coverage. Requires appropriate insurance without specifying exact amounts. Evidence available upon request.",
+        "partyBImpact": "Flexible standard. 'Commercially reasonable' allows industry-standard coverage without specific minimums.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Insurance adequate to cover obligations",
+        "shortLabel": "Adequacy Standard",
+        "clauseFragment": "The Indemnifying Party shall maintain insurance adequate to cover its indemnification obligations hereunder",
+        "partyAImpact": "General requirement. Vague 'adequate' standard may be difficult to enforce but provides some protection.",
+        "partyBImpact": "Vague standard. 'Adequate' is subjective and difficult to measure or enforce.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Vague adequacy standard provides limited assurance of actual coverage.",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "No insurance requirements",
+        "shortLabel": "None",
+        "clauseFragment": "[No insurance requirements]",
+        "partyAImpact": "No insurance assurance. Indemnification is only as good as Party B's balance sheet and willingness to pay.",
+        "partyBImpact": "No insurance obligation. Can choose to self-insure or maintain minimal coverage.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "No insurance requirement means indemnification value depends entirely on Party B's solvency.",
+        "interactionIds": [
+          "int_insurance_gap"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Recovery limited to insurance proceeds",
+        "shortLabel": "Insurance-Only Recovery",
+        "clauseFragment": "The Indemnifying Party's obligations hereunder shall be limited to the proceeds actually recovered under its applicable insurance policies; the Indemnifying Party shall have no personal liability for indemnification beyond such insurance proceeds",
+        "partyAImpact": "Minimal protection. Recovery limited to whatever insurance Party B has—if any. No recourse to Party B's assets.",
+        "partyBImpact": "Maximum protection. Liability capped at insurance proceeds. No personal or corporate asset exposure.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Insurance-only recovery may provide zero protection if Party B has inadequate or no coverage.",
+        "interactionIds": [
+          "int_insurance_gap"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "subrogation",
+    "name": "Subrogation",
+    "weight": 0.02,
+    "description": "Whether the indemnitor can pursue claims against third parties after paying indemnification. Subrogation allows recovery from ultimately responsible parties.",
+    "category": "supporting",
+    "parentId": null,
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "No subrogation; indemnitor waives all subrogation rights",
+        "shortLabel": "No Subrogation",
+        "clauseFragment": "The Indemnifying Party hereby waives any and all rights of subrogation against the Indemnified Party and its insurers with respect to any claim for which indemnification is provided hereunder",
+        "partyAImpact": "Full protection. Party B cannot pursue Party A or Party A's insurers to recover indemnification payments.",
+        "partyBImpact": "No recovery rights. Cannot pursue Party A or third parties to recover amounts paid under indemnification.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Subrogation upon full payment of indemnified amounts",
+        "shortLabel": "Subrogation on Full Payment",
+        "clauseFragment": "Upon the Indemnifying Party's full payment of all indemnified amounts, the Indemnifying Party shall be subrogated to the Indemnified Party's rights against any third party with respect to the claim, and the Indemnified Party shall execute such documents as reasonably necessary to perfect such subrogation rights",
+        "partyAImpact": "Balanced approach. Party B can pursue third parties after fully indemnifying Party A. Must cooperate with documentation.",
+        "partyBImpact": "Recovery opportunity. Can seek recovery from ultimately responsible third parties after fulfilling indemnification.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Subrogation vests immediately upon commencement",
+        "shortLabel": "Immediate Subrogation",
+        "clauseFragment": "The Indemnifying Party's subrogation rights shall vest immediately upon commencement of indemnification proceedings, regardless of whether full payment has been made, and the Indemnified Party shall not take any action that would impair such subrogation rights",
+        "partyAImpact": "Constrained. Cannot take actions (like settlements) that would impair Party B's subrogation rights even before full payment.",
+        "partyBImpact": "Early recovery rights. Can begin pursuing third parties immediately, not just after full payment.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Immediate subrogation can constrain Party A's ability to settle with third parties.",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "ip.rightsCovered",
+    "name": "IP Rights Covered",
+    "weight": 0.035,
+    "description": "Which intellectual property rights are covered by the IP indemnification. Patents are highest risk; trademarks are most manageable.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "All IP worldwide: patents, copyrights, trade secrets, trademarks, moral rights, database rights, mask works, rights of publicity, design rights",
+        "shortLabel": "All IP Worldwide",
+        "clauseFragment": "any and all intellectual property rights worldwide, including without limitation patents, copyrights, trade secrets, trademarks, service marks, moral rights, database rights, mask work rights, rights of publicity, and design rights",
+        "partyAImpact": "Maximum IP protection. Coverage for all conceivable IP rights in all jurisdictions worldwide.",
+        "partyBImpact": "Maximum IP exposure. Must defend against any IP claim type anywhere in the world.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Moral rights cannot be waived in many civil law jurisdictions, creating unmanageable exposure.",
+        "interactionIds": [
+          "int_oss_copyleft",
+          "int_ip_litigation_lockin",
+          "int_broad_exclusions",
+          "int_contrib_fault_ip",
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "All IP in Territory: patents, copyrights, trade secrets, trademarks, moral rights",
+        "shortLabel": "All IP in Territory",
+        "clauseFragment": "any and all intellectual property rights in the Territory (as defined herein), including patents, copyrights, trade secrets, trademarks, service marks, and moral rights",
+        "partyAImpact": "Strong IP protection within defined territory. Geographic limitation provides some boundary.",
+        "partyBImpact": "Significant but geographically bounded exposure. Territory definition is critical.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Territory limitation may create gaps if product used outside defined geography.",
+        "interactionIds": [
+          "int_oss_copyleft",
+          "int_ip_litigation_lockin",
+          "int_broad_exclusions",
+          "int_contrib_fault_ip",
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "Core IP: patents, copyrights, trade secrets, trademarks",
+        "shortLabel": "Core Four",
+        "clauseFragment": "patents, copyrights, trade secrets, and trademarks",
+        "partyAImpact": "Solid IP protection covering the four main categories. Standard commercial formulation.",
+        "partyBImpact": "Substantial but defined exposure. Excludes exotic IP types (moral rights, database rights, etc.).",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_oss_copyleft",
+          "int_ip_litigation_lockin",
+          "int_broad_exclusions",
+          "int_contrib_fault_ip",
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "Patents, copyrights, trade secrets (no trademarks)",
+        "shortLabel": "Three (No TM)",
+        "clauseFragment": "patents, copyrights, and trade secrets",
+        "partyAImpact": "Good protection excluding trademarks. Common when Party A controls branding and Party B provides white-label product.",
+        "partyBImpact": "Reduced exposure. No trademark claims coverage—appropriate when Party A handles all branding.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_oss_copyleft",
+          "int_ip_litigation_lockin",
+          "int_broad_exclusions",
+          "int_contrib_fault_ip",
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "Patents and copyrights only",
+        "shortLabel": "Patents + Copyrights",
+        "clauseFragment": "patents and copyrights",
+        "partyAImpact": "Moderate protection. Covers the two most common IP claim types but excludes trade secrets and trademarks.",
+        "partyBImpact": "Moderate exposure. No trade secret or trademark coverage limits exposure to registered rights.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_oss_copyleft",
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "Patents only",
+        "shortLabel": "Patents Only",
+        "clauseFragment": "patents",
+        "partyAImpact": "Narrow protection limited to patents. Highest-value single IP type but excludes all others.",
+        "partyBImpact": "Limited to patent exposure. No copyright, trade secret, or trademark coverage.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_survival_patent"
+        ]
+      },
+      {
+        "index": 6,
+        "label": "Copyrights only",
+        "shortLabel": "Copyrights Only",
+        "clauseFragment": "copyrights",
+        "partyAImpact": "Narrow protection limited to copyrights. More controllable than patents but excludes patent risk.",
+        "partyBImpact": "Limited to copyright exposure. Excludes patent claims which are often highest risk.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_oss_copyleft"
+        ]
+      },
+      {
+        "index": 7,
+        "label": "Registered IP only (no trade secrets, no unregistered rights)",
+        "shortLabel": "Registered Only",
+        "clauseFragment": "registered intellectual property rights (including issued patents, registered copyrights, and registered trademarks)",
+        "partyAImpact": "Narrowest IP protection. Excludes trade secrets (which cannot be registered) and unregistered rights.",
+        "partyBImpact": "Minimum IP exposure. Trade secret claims (hardest to clear) are excluded.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "ip.infringementStandard",
+    "name": "Infringement Standard",
+    "weight": 0.02,
+    "description": "What constitutes a covered IP claim. 'Infringement' covers patents/copyrights/trademarks; 'misappropriation' covers trade secrets.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Infringement, misappropriation, or violation of any IP right, under any theory",
+        "shortLabel": "All Theories",
+        "clauseFragment": "infringement, misappropriation, or violation of any intellectual property right, under any legal theory",
+        "partyAImpact": "Maximum coverage. Covers any theory of IP liability including indirect theories and novel claims.",
+        "partyBImpact": "Broadest exposure. Any IP liability theory—including ones not yet developed—is covered.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Direct or indirect infringement, or misappropriation",
+        "shortLabel": "Direct + Indirect + Misappropriation",
+        "clauseFragment": "direct or indirect infringement (including contributory infringement and induced infringement), or misappropriation",
+        "partyAImpact": "Strong coverage including indirect theories. Many patent claims against tech companies are based on inducement or contributory infringement.",
+        "partyBImpact": "Significant exposure. Must defend against indirect infringement claims where Party B may have only provided a component.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Direct infringement or misappropriation",
+        "shortLabel": "Direct + Misappropriation",
+        "clauseFragment": "direct infringement or misappropriation",
+        "partyAImpact": "Moderate coverage. Direct claims covered but indirect infringement theories excluded.",
+        "partyBImpact": "Moderate exposure. Excludes contributory and induced infringement claims.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Excluding indirect infringement creates gap for many patent claims based on inducement or contribution.",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Direct infringement only",
+        "shortLabel": "Direct Only",
+        "clauseFragment": "direct infringement",
+        "partyAImpact": "Narrow coverage. Only direct infringement covered—trade secret misappropriation excluded.",
+        "partyBImpact": "Limited exposure. No coverage for misappropriation or indirect infringement theories.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Excluding misappropriation leaves significant gap for trade secret claims.",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Infringement as adjudicated by a court of competent jurisdiction",
+        "shortLabel": "Adjudicated Only",
+        "clauseFragment": "infringement as finally adjudicated by a court of competent jurisdiction",
+        "partyAImpact": "Minimal coverage. No coverage for settlements or pre-judgment claims. Vast majority of IP disputes settle.",
+        "partyBImpact": "Minimum exposure. Only covers final judgments, not settlements or ongoing litigation costs.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Adjudicated-only standard provides functionally minimal protection since most disputes settle.",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "ip.geoScope",
+    "name": "Geographic Scope",
+    "weight": 0.015,
+    "description": "Where IP protection applies. IP rights are territorial—a US patent only protects in the US.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Worldwide, any jurisdiction",
+        "shortLabel": "Worldwide",
+        "clauseFragment": "in any jurisdiction worldwide",
+        "partyAImpact": "Maximum geographic coverage. Protected against IP claims filed anywhere in the world.",
+        "partyBImpact": "Maximum geographic exposure. Must defend in any jurisdiction including those with unpredictable IP regimes.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Worldwide coverage creates exposure in jurisdictions where IP enforcement is unpredictable.",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Any PCT/WTO member country",
+        "shortLabel": "PCT/WTO Members",
+        "clauseFragment": "in any country that is a member of the Patent Cooperation Treaty or World Trade Organization",
+        "partyAImpact": "Near-worldwide coverage with recognized framework. Excludes non-member states.",
+        "partyBImpact": "Functionally worldwide but with international framework providing some predictability.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Specified territory (e.g., US, EU, and any country where product is deployed)",
+        "shortLabel": "Territory + Deployment",
+        "clauseFragment": "in the United States, European Union, and any other jurisdiction in which the Deliverable is deployed or used",
+        "partyAImpact": "Coverage follows product deployment. Protected wherever product is actually used.",
+        "partyBImpact": "Dynamic exposure. Expands as product is deployed to new jurisdictions.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "United States only",
+        "shortLabel": "US Only",
+        "clauseFragment": "in the United States (including its territories and possessions)",
+        "partyAImpact": "US-only protection. Gaps if product used by employees or customers in other countries.",
+        "partyBImpact": "Limited to US exposure. ~85% of patent lawsuits are filed in US, but international exposure excluded.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "US-only creates gaps for multinational deployments.",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Country of indemnitor's incorporation only",
+        "shortLabel": "Indemnitor's Country Only",
+        "clauseFragment": "solely in the country of the Indemnifying Party's incorporation",
+        "partyAImpact": "Narrowest geographic scope. No protection in most markets where product is likely used.",
+        "partyBImpact": "Minimum geographic exposure. Only responsible for claims in home jurisdiction.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Single-country limitation creates significant gaps for any product with broader deployment.",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "ip.exclusions",
+    "name": "IP Exclusions / Carve-outs",
+    "weight": 0.025,
+    "description": "What situations are excluded from IP indemnification. Broad combination exclusions can effectively nullify IP coverage for patent claims.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 3,
+    "positions": [
+      {
+        "index": 0,
+        "label": "No exclusions",
+        "shortLabel": "None",
+        "clauseFragment": "[No IP exclusions apply]",
+        "partyAImpact": "Maximum coverage. No carve-outs reduce the scope of IP indemnification.",
+        "partyBImpact": "Maximum exposure. Cannot limit liability based on Party A's modifications, combinations, or misuse.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Modifications by indemnitee",
+        "shortLabel": "Modifications Only",
+        "clauseFragment": "to the extent such claim would not have arisen but for modifications to the Deliverable made by or on behalf of the Indemnified Party without the Indemnifying Party's authorization",
+        "partyAImpact": "Strong coverage. Only excluded if Party A's unauthorized modifications caused the infringement.",
+        "partyBImpact": "Narrow exclusion. Only modifications that proximately caused the infringement are excluded.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Modifications + combination with non-indemnitor materials",
+        "shortLabel": "Modifications + Combinations",
+        "clauseFragment": "to the extent such claim arises from: (a) modifications to the Deliverable made by or on behalf of the Indemnified Party; or (b) combination of the Deliverable with materials, software, or systems not provided by or approved by the Indemnifying Party, where such claim would not have arisen but for such combination",
+        "partyAImpact": "Good coverage with standard carve-outs. Combination exclusion is the most negotiated term.",
+        "partyBImpact": "Reasonable exclusions. Combination exclusion can be powerful since most tech is used in combination.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Combination exclusion can be broad—most products are used in combination with other technology.",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Modifications + combinations + use outside documentation/specifications",
+        "shortLabel": "Standard Three",
+        "clauseFragment": "to the extent such claim arises from: (a) modifications made by or on behalf of the Indemnified Party; (b) combination with materials not provided by the Indemnifying Party; or (c) use of the Deliverable outside the scope of its documentation or specifications",
+        "partyAImpact": "Standard commercial formulation. Three common exclusions are reasonable and widely accepted.",
+        "partyBImpact": "Balanced exclusions. Standard terms that provide reasonable limitations on exposure.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Standard three + continued use after notice and non-infringing alternative",
+        "shortLabel": "Standard + Continued Use",
+        "clauseFragment": "to the extent such claim arises from: (a) modifications by the Indemnified Party; (b) combination with third-party materials; (c) use outside specifications; or (d) the Indemnified Party's continued use after the Indemnifying Party has provided a non-infringing alternative that is functionally equivalent",
+        "partyAImpact": "Good coverage with cure mechanism. Party B must provide functionally equivalent alternative before exclusion applies.",
+        "partyBImpact": "Includes cure option. Can limit exposure by providing non-infringing alternative.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": [
+          "int_broad_exclusions"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "Standard four + open-source components + industry-standard implementations",
+        "shortLabel": "Standard + OSS + Standards",
+        "clauseFragment": "to the extent such claim arises from: (a) modifications by the Indemnified Party; (b) combination with third-party materials; (c) use outside specifications; (d) continued use after provision of non-infringing alternative; (e) open-source software components; or (f) implementation of industry standards",
+        "partyAImpact": "Moderate coverage. OSS and standards exclusions create meaningful gaps since most software uses both.",
+        "partyBImpact": "Broader exclusions. OSS and standards exclusions significantly reduce practical exposure.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "OSS exclusion creates gap for most commercial software which typically includes OSS components.",
+        "interactionIds": [
+          "int_broad_exclusions"
+        ]
+      },
+      {
+        "index": 6,
+        "label": "Standard five + indemnitee's specifications caused the infringement + patents not issued as of agreement date",
+        "shortLabel": "Comprehensive Exclusions",
+        "clauseFragment": "to the extent such claim arises from: (a) modifications by the Indemnified Party; (b) combination with third-party materials; (c) use outside specifications; (d) continued use after provision of alternative; (e) open-source components; (f) industry standards; (g) the Indemnified Party's specifications or requirements; or (h) patents that were not issued as of the Effective Date",
+        "partyAImpact": "Limited coverage. Comprehensive exclusions significantly narrow practical protection, especially the pending-patent exclusion.",
+        "partyBImpact": "Maximum exclusions. Many real-world claims will fall into at least one exclusion category.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Pending-patent exclusion creates significant gap: patents pending 22+ months before issuance, then targeting existing products.",
+        "interactionIds": [
+          "int_broad_exclusions"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ip.remediation",
+    "name": "IP Remediation Rights",
+    "weight": 0.02,
+    "description": "What the indemnitor can do to resolve an IP claim. The most critical issue is whether the indemnitor has a termination escape valve.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Must procure right to continued use OR modify for non-infringement maintaining material functionality; indemnify during remediation",
+        "shortLabel": "Procure/Modify (Must Maintain Function)",
+        "clauseFragment": "the Indemnifying Party shall, at its sole expense: (a) procure the right for the Indemnified Party to continue using the Deliverable; or (b) modify or replace the Deliverable to make it non-infringing while maintaining substantially equivalent functionality; and the Indemnifying Party shall continue to indemnify the Indemnified Party during any remediation period",
+        "partyAImpact": "Maximum remediation protection. Party B must fix the problem while maintaining functionality—no termination escape.",
+        "partyBImpact": "Must resolve infringement without termination option. Ongoing indemnification during remediation.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Option to: (a) procure license, (b) modify for non-infringement, or (c) replace with functionally equivalent alternative",
+        "shortLabel": "Three Options (Procure/Modify/Replace)",
+        "clauseFragment": "the Indemnifying Party may, at its option: (a) procure the right for the Indemnified Party to continue using the Deliverable; (b) modify the Deliverable to make it non-infringing; or (c) replace the Deliverable with a functionally equivalent non-infringing alternative",
+        "partyAImpact": "Good remediation options. Party B must resolve issue through one of three paths—no termination.",
+        "partyBImpact": "Multiple resolution paths. Can choose most cost-effective option but must resolve, not terminate.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Option to: (a) procure, (b) modify/replace, or (c) terminate affected component and refund pro-rata fees",
+        "shortLabel": "Three Options + Terminate/Refund",
+        "clauseFragment": "the Indemnifying Party may, at its option: (a) procure the right for continued use; (b) modify or replace the Deliverable; or (c) if neither (a) nor (b) is commercially practicable, terminate the affected component and refund a pro-rata portion of fees paid for such component",
+        "partyAImpact": "Moderate protection. Party B has termination escape valve but must refund pro-rata fees.",
+        "partyBImpact": "Includes termination option. Can walk away with refund if resolution too expensive.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Termination option creates risk Party A loses critical functionality with only pro-rata refund.",
+        "interactionIds": [
+          "int_ip_litigation_lockin"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "May modify, replace, or terminate with refund of prepaid unused fees",
+        "shortLabel": "Modify/Replace/Terminate",
+        "clauseFragment": "the Indemnifying Party may, at its option: (a) modify or replace the Deliverable; or (b) terminate the Agreement and refund any prepaid fees for unused portions of the subscription term",
+        "partyAImpact": "Limited protection. Easy termination option. Refund limited to prepaid unused fees.",
+        "partyBImpact": "Easy exit. Can terminate with limited refund obligation.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Easy termination may leave Party A without product and with significant transition costs.",
+        "interactionIds": [
+          "int_ip_litigation_lockin"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "May modify, replace, or terminate with refund of fees for infringing period only, depreciated over contract term",
+        "shortLabel": "Depreciated Refund",
+        "clauseFragment": "the Indemnifying Party may, at its option: (a) modify or replace the Deliverable; or (b) terminate the Agreement and refund fees paid for the infringing period, depreciated on a straight-line basis over the contract term",
+        "partyAImpact": "Weak protection. Termination with depreciated refund may leave Party A with token refund in later years.",
+        "partyBImpact": "Favorable termination. Depreciation significantly reduces refund obligation over time.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Depreciated refund can be minimal in later contract years despite ongoing use and reliance.",
+        "interactionIds": [
+          "int_ip_litigation_lockin"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "No remediation obligations specified",
+        "shortLabel": "None",
+        "clauseFragment": "[No remediation obligations specified]",
+        "partyAImpact": "No remediation rights. Only resolution path is litigation/settlement. No mechanism to address root cause.",
+        "partyBImpact": "No remediation obligation. Only required to defend/pay, not to fix underlying issue.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "No remediation creates pure litigation/payment mechanism with no practical resolution path.",
+        "interactionIds": [
+          "int_ip_litigation_lockin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ip.damages",
+    "name": "IP-Specific Damages",
+    "weight": 0.02,
+    "description": "What IP damages are covered. Treble damages for willful patent infringement can be enormous.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 2,
+    "positions": [
+      {
+        "index": 0,
+        "label": "All IP-related damages including treble damages, lost profits, reasonable royalties, attorneys' fees, and injunction-related transition costs",
+        "shortLabel": "All IP Damages",
+        "clauseFragment": "all IP-related damages, including enhanced or treble damages for willful infringement, lost profits, reasonable royalties, attorneys' fees, expert witness fees, and all costs incurred in transitioning to non-infringing alternatives in the event of an injunction",
+        "partyAImpact": "Maximum IP damages coverage. Includes enhanced damages (up to 3x) and transition costs if enjoined.",
+        "partyBImpact": "Maximum IP exposure. Treble damages for willful patent infringement can be enormous.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Treble damages exposure for willful infringement (~20% of patent trials) creates significant tail risk.",
+        "interactionIds": [
+          "int_enhanced_damages"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "All direct damages + reasonable royalties + attorneys' fees",
+        "shortLabel": "Direct + Royalties + Legal",
+        "clauseFragment": "direct damages, reasonable royalties as determined by a court or agreed settlement, and reasonable attorneys' fees",
+        "partyAImpact": "Good IP coverage. Reasonable royalty is the minimum floor for patent damages—always available.",
+        "partyBImpact": "Substantial but bounded. Excludes enhanced damages and transition costs.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "Direct damages + attorneys' fees (no reasonable royalties or enhanced damages)",
+        "shortLabel": "Direct + Legal",
+        "clauseFragment": "direct damages and reasonable attorneys' fees, excluding enhanced damages, treble damages, and reasonable royalty calculations",
+        "partyAImpact": "Moderate IP coverage. Excludes reasonable royalties which are often the primary patent damages measure.",
+        "partyBImpact": "Limited exposure. Reasonable royalty exclusion may significantly limit patent damages recovery.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Excluding reasonable royalties may limit recovery below actual patent damages awarded.",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "Direct damages only (no enhanced damages, no attorneys' fees)",
+        "shortLabel": "Direct IP Damages Only",
+        "clauseFragment": "direct damages only, excluding enhanced damages, treble damages, punitive damages, and attorneys' fees",
+        "partyAImpact": "Limited IP coverage. Party A bears all legal fees regardless of outcome.",
+        "partyBImpact": "Reduced exposure. No legal fee obligation in IP disputes which can be $2-5M.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Excluding attorneys' fees leaves Party A with significant costs even when fully indemnified on damages.",
+        "interactionIds": []
+      },
+      {
+        "index": 4,
+        "label": "Limited to fees paid under the agreement",
+        "shortLabel": "Fee-Limited",
+        "clauseFragment": "direct damages up to a maximum of the total fees paid by the Indemnified Party under this Agreement",
+        "partyAImpact": "Capped IP coverage. Recovery limited to contract value regardless of actual damages.",
+        "partyBImpact": "Capped exposure. IP liability cannot exceed fees received under the agreement.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "Fee-based cap may be far below actual IP damages in patent litigation.",
+        "interactionIds": []
+      }
+    ]
+  },
+  {
+    "id": "ip.openSource",
+    "name": "Open Source Compliance",
+    "weight": 0.015,
+    "description": "How IP indemnification addresses open-source software risk. GPL violations can require disclosure of proprietary source code.",
+    "category": "ip",
+    "parentId": "ip",
+    "defaultPosition": 1,
+    "positions": [
+      {
+        "index": 0,
+        "label": "Full indemnification for OSS IP claims + compliance with OSS license terms (copyleft, attribution, etc.)",
+        "shortLabel": "Full OSS Coverage",
+        "clauseFragment": "any claims arising from open-source software components included in the Deliverable, including claims of copyright infringement and claims arising from non-compliance with open-source license terms (including copyleft license requirements, attribution requirements, and source code disclosure obligations)",
+        "partyAImpact": "Maximum OSS protection. Covers both IP claims and license compliance (including copyleft disclosure obligations).",
+        "partyBImpact": "Full OSS exposure. Must indemnify against GPL violations which can require source code disclosure.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 1,
+        "label": "Indemnification for OSS IP claims but not OSS license compliance",
+        "shortLabel": "IP Claims Only",
+        "clauseFragment": "any claims of infringement or misappropriation arising from open-source software components included in the Deliverable; provided that this indemnification does not extend to claims arising solely from non-compliance with open-source license terms",
+        "partyAImpact": "Partial OSS protection. Covers IP claims but not license compliance (e.g., copyleft disclosure requirements).",
+        "partyBImpact": "Limited OSS exposure. IP claims covered but license compliance issues (most common OSS risk) excluded.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Excluding license compliance leaves gap for most common OSS risk: copyleft violations.",
+        "interactionIds": []
+      },
+      {
+        "index": 2,
+        "label": "OSS claims covered only for OSS selected by indemnitor (not indemnitee)",
+        "shortLabel": "Indemnitor-Selected OSS Only",
+        "clauseFragment": "any claims arising from open-source software components that were selected and included by the Indemnifying Party; this indemnification does not extend to open-source software specified or required by the Indemnified Party",
+        "partyAImpact": "Conditional OSS protection. Only OSS chosen by Party B is covered—not OSS Party A required.",
+        "partyBImpact": "Limited OSS exposure. Not responsible for OSS Party A specified or required.",
+        "escapeHatchRisk": "green",
+        "escapeHatchNote": "",
+        "interactionIds": []
+      },
+      {
+        "index": 3,
+        "label": "OSS explicitly excluded from IP indemnification",
+        "shortLabel": "OSS Excluded",
+        "clauseFragment": "the IP indemnification obligations hereunder shall not apply to any claims arising from or relating to open-source software components, regardless of whether such components were included by the Indemnifying Party",
+        "partyAImpact": "No OSS protection. All OSS-related claims excluded despite OSS being in virtually all commercial software.",
+        "partyBImpact": "No OSS exposure. Complete carve-out for all OSS-related claims.",
+        "escapeHatchRisk": "red",
+        "escapeHatchNote": "OSS exclusion combined with broad copyright coverage creates interpretive conflict for copyleft violations.",
+        "interactionIds": [
+          "int_oss_copyleft"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "No mention of OSS",
+        "shortLabel": "Silent",
+        "clauseFragment": "[Open-source software not specifically addressed]",
+        "partyAImpact": "Ambiguous OSS coverage. General IP indemnification may or may not cover OSS claims.",
+        "partyBImpact": "Ambiguous OSS exposure. Dispute likely over whether OSS falls within general IP coverage.",
+        "escapeHatchRisk": "yellow",
+        "escapeHatchNote": "Silence on OSS creates ambiguity: does general copyright coverage include GPL violations?",
+        "interactionIds": [
+          "int_oss_copyleft"
+        ]
+      }
+    ]
+  }
+]

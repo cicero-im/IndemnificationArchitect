@@ -1,0 +1,273 @@
+[
+  {
+    "id": "int_cap_bypass",
+    "title": "Liability Cap Bypass",
+    "severity": "red",
+    "componentIds": ["triggers", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "triggers", "operator": "<=", "value": 2 },
+        { "componentId": "cap", "operator": "==", "value": 0 }
+      ]
+    },
+    "explanation": "Breach-based indemnification triggers combined with uncapped indemnification (expressly excluded from LOL) create an end-run around the agreement's liability cap. When Party B breaches the contract, Party A can claim indemnification for all breach-related damages—including damages that would otherwise be capped under the general liability framework. This is the single most litigated interaction in commercial indemnification.",
+    "recommendation": "Either narrow the triggers to fault-based (position 3 or higher) or include indemnification within the general LOL cap (position 3 or higher). If both broad triggers and LOL exclusion are desired, implement a separate indemnification-specific super-cap."
+  },
+  {
+    "id": "int_consequential_pathway",
+    "title": "Consequential Damages Pathway",
+    "severity": "red",
+    "componentIds": ["scope", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "scope", "operator": "==", "value": 0 },
+        { "componentId": "cap", "operator": "<=", "value": 1 }
+      ]
+    },
+    "explanation": "If the indemnification scope includes consequential damages and the indemnification is excluded from (or subject to a higher limit than) the LOL, the indemnification becomes the sole or primary pathway to consequential damage recovery. Since consequential damages are typically excluded from the general LOL, this dramatically increases the strategic value of the indemnification provision—every loss is incentivized to be characterized as falling within an indemnification trigger. Consequential damages (lost profits, lost business) routinely dwarf direct damages by 10-100x.",
+    "recommendation": "Either narrow the scope to exclude consequential damages (position 1 or higher) or include indemnification within the consequential damages waiver. Alternatively, maintain the broad scope but implement a separate cap on consequential damage recovery through indemnification."
+  },
+  {
+    "id": "int_oss_copyleft",
+    "title": "OSS Copyleft Bomb",
+    "severity": "red",
+    "componentIds": ["ip.openSource", "ip.rightsCovered"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "ip.openSource", "operator": ">=", "value": 3 },
+        { "componentId": "ip.rightsCovered", "operator": "<=", "value": 2 }
+      ]
+    },
+    "explanation": "Excluding open-source from IP indemnification while maintaining broad copyright coverage creates an interpretive conflict. A copyleft license violation (e.g., GPL violation) is a copyright infringement claim—it falls within 'copyright infringement' (covered) but is carved out by the OSS exclusion. This creates litigation over which provision controls and may result in no coverage for the commercially most significant open-source risk: forced disclosure of proprietary source code.",
+    "recommendation": "Either include OSS in IP coverage (position 2 or below) or narrow copyright coverage to exclude OSS-related claims. Alternatively, address OSS risk through a separate representation and compliance regime rather than carving it out of indemnification."
+  },
+  {
+    "id": "int_remedy_gap",
+    "title": "Remedy Gap",
+    "severity": "yellow",
+    "componentIds": ["exclusivity", "triggers"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "exclusivity", "operator": ">=", "value": 2 },
+        { "componentId": "triggers", "operator": ">=", "value": 3 }
+      ]
+    },
+    "explanation": "When indemnification is the exclusive remedy and the triggers are narrow (fault-based only), claims that don't meet the fault threshold have no contractual remedy. For example, if the trigger requires 'willful misconduct' and the indemnification is the sole remedy, a negligent breach that causes significant harm would have no available remedy. The gap is invisible in the contract text but becomes apparent when a claim arises.",
+    "recommendation": "Either broaden triggers to include breach-based events (position 2 or below) or make indemnification non-exclusive (position 1 or below) so other remedies remain available for claims outside the indemnification triggers."
+  },
+  {
+    "id": "int_uncapped_defense",
+    "title": "Uncapped Defense Costs",
+    "severity": "yellow",
+    "componentIds": ["obligation", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "obligation", "operator": "==", "value": 0 },
+        { "componentId": "cap", "operator": "==", "value": 0 }
+      ]
+    },
+    "explanation": "The duty to defend is a performance obligation that requires paying defense costs as incurred. Standard LOL caps limit 'liability for damages'—not performance obligations. Without a specific performance obligation cap, the indemnitor may be required to spend unlimited amounts on defense costs even in a contract with an express liability cap. Patent litigation defense through trial averages $2-5M (AIPLA Economic Survey). This 'double exposure' (uncapped defense performance + capped damages liability) is often unintended.",
+    "recommendation": "Add an explicit performance obligation cap: 'Indemnitor is not required to spend more than $X pursuant to this Section, including attorneys' fees, court costs, settlements, and judgments.' This caps performance, not just damages liability."
+  },
+  {
+    "id": "int_permanent_exposure",
+    "title": "Permanent Open-Ended Exposure",
+    "severity": "yellow",
+    "componentIds": ["survival", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "survival", "operator": "==", "value": 0 },
+        { "componentId": "cap", "operator": "<=", "value": 1 }
+      ]
+    },
+    "explanation": "Indefinite survival combined with uncapped or high-cap indemnification creates a permanent contingent liability. From an accounting perspective, this exposure can never be fully reserved against or booked as closed. From an insurance perspective, obtaining tail coverage for indefinite obligations is expensive or unavailable. From an M&A perspective, open-ended indemnification obligations are a significant risk factor in due diligence and may reduce enterprise value.",
+    "recommendation": "Set a finite survival period (position 2 or higher) or implement a declining cap (position 5) so exposure decreases over time. At minimum, align survival with the longest applicable statute of limitations plus a reasonable buffer."
+  },
+  {
+    "id": "int_procedural_trap",
+    "title": "Procedural Trap",
+    "severity": "yellow",
+    "componentIds": ["notice", "obligation"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "notice", "operator": ">=", "value": 4 },
+        { "componentId": "obligation", "operator": "<=", "value": 1 }
+      ]
+    },
+    "explanation": "A strong indemnification obligation (defend + indemnify + hold harmless) is functionally weakened by strict notice requirements that result in complete forfeiture. The indemnification looks robust on paper but a single missed deadline—even by one day—eliminates all rights regardless of the merits. The practical value of the indemnification is only as good as the indemnitee's internal processes for routing and responding to claims within the notice period.",
+    "recommendation": "Use a prejudice standard (position 0-1) where late notice only reduces the obligation to the extent the indemnitor was actually harmed by the delay. If strict notice is required, extend the deadline to at least 30 days."
+  },
+  {
+    "id": "int_characterization_incentive",
+    "title": "Claim Characterization Incentive",
+    "severity": "yellow",
+    "componentIds": ["exclusivity", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "exclusivity", "operator": ">=", "value": 2 },
+        { "componentId": "cap", "operator": "==", "value": 0 }
+      ]
+    },
+    "explanation": "When indemnification is the exclusive remedy and is uncapped while general contract liability is capped, Party A is strongly incentivized to characterize every claim as falling within an indemnification trigger to access the unlimited recovery pathway. This creates interpretive disputes about whether a given loss is 'covered' by the indemnification and may lead to litigation over claim characterization rather than claim substance.",
+    "recommendation": "Either make indemnification non-exclusive (position 1 or below) or include it within the general LOL (cap position 3 or higher). Having both exclusive remedy and uncapped exposure creates a structural imbalance."
+  },
+  {
+    "id": "int_ip_litigation_lockin",
+    "title": "IP Litigation Lock-in",
+    "severity": "yellow",
+    "componentIds": ["ip.rightsCovered", "ip.remediation"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "ip.rightsCovered", "operator": "<=", "value": 2 },
+        { "componentId": "ip.remediation", "operator": "==", "value": 5 }
+      ]
+    },
+    "explanation": "Broad IP indemnification without remediation rights (modify, replace, procure license) creates a pure litigation/payment mechanism. There is no contractual path to resolve the underlying infringement—the only exit is a judgment, settlement, or the claimant's voluntary withdrawal. This can lead to protracted and expensive litigation with no mechanism for practical resolution. Patent cases average 2-3 years through trial.",
+    "recommendation": "Always include remediation options (position 3 or below). At minimum, the indemnitor should have the option to procure a license or modify the deliverable for non-infringement."
+  },
+  {
+    "id": "int_settlement_estoppel",
+    "title": "Settlement + Estoppel Risk",
+    "severity": "yellow",
+    "componentIds": ["settlementConsent", "defenseControl"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "settlementConsent", "operator": ">=", "value": 3 },
+        { "componentId": "defenseControl", "operator": ">=", "value": 3 }
+      ]
+    },
+    "explanation": "When the indemnitor has sole defense control AND sole settlement discretion (including the ability to admit liability), the indemnitee has no ability to prevent admissions that create collateral estoppel in related litigation. The indemnitor could settle one claim by admitting facts that prejudice the indemnitee in other, unrelated matters. This is particularly dangerous for IP claims where an admission of infringement in one case can affect the indemnitee's entire product portfolio.",
+    "recommendation": "Require consent for settlements that include non-monetary terms or admissions of liability (settlement consent position 2 or below). At minimum, prohibit settlements that include admissions of liability by the indemnitee."
+  },
+  {
+    "id": "int_insurance_gap",
+    "title": "Insurance Gap",
+    "severity": "yellow",
+    "componentIds": ["insurance", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "insurance", "operator": ">=", "value": 3 },
+        { "componentId": "cap", "operator": ">=", "value": 4 }
+      ]
+    },
+    "explanation": "No insurance backstop combined with a low indemnification cap means the indemnification is only as good as Party B's balance sheet and willingness to pay. If Party B becomes insolvent, disputes the claim, or simply cannot pay, Party A's recovery may be zero. The indemnification provides contractual comfort but no financial assurance.",
+    "recommendation": "Either require commercially reasonable insurance (position 2 or below) or raise the indemnification cap (position 2 or below) to provide meaningful financial protection. For significant contracts, consider requiring both."
+  },
+  {
+    "id": "int_direct_claim_gap",
+    "title": "Direct Claim Gap",
+    "severity": "yellow",
+    "componentIds": ["triggers", "exclusivity"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "triggers", "operator": ">=", "value": 3 },
+        { "componentId": "exclusivity", "operator": ">=", "value": 2 }
+      ]
+    },
+    "explanation": "If the indemnification triggers are limited to third-party claims AND indemnification is the exclusive remedy for covered matters, direct claims between the parties (breach of contract, breach of warranty) may fall into a remedy gap. The indemnification doesn't cover direct claims (triggers don't include them), but the exclusivity provision may prevent pursuing other remedies for matters 'relating to' the covered subject matter. This gap is often invisible until a direct claim arises.",
+    "recommendation": "Either broaden triggers to include breach-based events (position 2 or below) or make indemnification non-exclusive (position 1 or below) so direct claims can be pursued under general contract remedies."
+  },
+  {
+    "id": "int_broad_exclusions",
+    "title": "Broad Exclusions + Foreseeable Use",
+    "severity": "yellow",
+    "componentIds": ["ip.exclusions", "ip.rightsCovered"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "ip.exclusions", "operator": ">=", "value": 4 },
+        { "componentId": "ip.rightsCovered", "operator": "<=", "value": 2 }
+      ]
+    },
+    "explanation": "Comprehensive IP exclusions combined with broad IP rights coverage can create a situation where the indemnification appears robust (all IP rights covered) but is functionally narrow (most real-world claims fall within an exclusion). The combination exclusion is particularly problematic because most technology products are used in combination with other technology—a broad combination exclusion can effectively nullify the IP indemnification for patent claims. The result is an indemnification that provides a false sense of security.",
+    "recommendation": "Narrow the exclusions (position 3 or below) to the standard three: modifications by indemnitee, combinations not provided by indemnitor, use outside specifications. If broader exclusions are necessary, add a 'foreseeable combination' carve-out that preserves coverage for combinations the indemnitor knows or should know will occur."
+  },
+  {
+    "id": "int_enhanced_damages",
+    "title": "Enhanced Damages Exposure",
+    "severity": "yellow",
+    "componentIds": ["ip.damages", "cap"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "ip.damages", "operator": "==", "value": 0 },
+        { "componentId": "cap", "operator": "==", "value": 0 }
+      ]
+    },
+    "explanation": "Full IP damages (including treble damages for willful patent infringement under 35 U.S.C. § 284) combined with uncapped indemnification creates the maximum possible IP exposure. A single adverse patent verdict with willful infringement finding could result in trebled damages that far exceed the total contract value. Willful infringement is found in approximately 20% of patent trials.",
+    "recommendation": "Either exclude enhanced/treble damages from IP scope (position 2 or higher) or implement a cap on IP indemnification (cap position 2 or higher). If both full IP damages and no cap are desired, ensure insurance requirements (insurance position 1 or below) provide adequate backstop."
+  },
+  {
+    "id": "int_contrib_fault_ip",
+    "title": "Contributory Fault + IP Risk",
+    "severity": "yellow",
+    "componentIds": ["contributoryFault", "ip.rightsCovered"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "contributoryFault", "operator": ">=", "value": 2 },
+        { "componentId": "ip.rightsCovered", "operator": "<=", "value": 2 }
+      ]
+    },
+    "explanation": "If the indemnification is barred by any contributory fault of the indemnitee, and IP indemnification is broad, the indemnitor can argue that the indemnitee's own use of the product (which is the very activity the IP indemnification is designed to protect) constitutes 'contributing' to the infringement claim. This creates a circular argument that can undermine the IP indemnification entirely: the indemnitee can only be infringed upon if they're using the product, and using the product 'contributes' to the infringement, which bars indemnification.",
+    "recommendation": "Use comparative fault (position 1) instead of contributory negligence bar, or add an explicit carve-out: 'The indemnitee's authorized use of the deliverable shall not constitute contributory fault for purposes of this Section.'"
+  },
+  {
+    "id": "int_survival_patent",
+    "title": "Survival + IP Patent Risk",
+    "severity": "yellow",
+    "componentIds": ["survival", "ip.rightsCovered"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "survival", "operator": ">=", "value": 3 },
+        { "componentId": "ip.rightsCovered", "operator": "<=", "value": 3 }
+      ]
+    },
+    "explanation": "Short survival combined with patent coverage creates a significant gap. Patent claims routinely surface 3-5+ years after product deployment due to: the 6-year damages lookback period (35 U.S.C. § 286), the lag between patent filing and issuance (average 22+ months), the time required for NPEs to identify and assert patents, and the availability of continuation applications that can target products years after the original patent filing. A 1-3 year survival period may expire before the most statistically likely patent claims are even filed.",
+    "recommendation": "For contracts that include patent indemnification, set survival to at least 5 years (position 2 or below) or align with the applicable statute of limitations plus buffer (position 1). For critical technology contracts, consider indefinite survival for IP claims specifically."
+  },
+  {
+    "id": "int_declining_cap",
+    "title": "Declining Cap + Breach Trigger",
+    "severity": "yellow",
+    "componentIds": ["cap", "triggers"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "cap", "operator": "==", "value": 5 },
+        { "componentId": "triggers", "operator": "<=", "value": 2 }
+      ]
+    },
+    "explanation": "A declining cap combined with breach-based triggers creates a perverse incentive: as the cap decreases over time, the indemnitor's cost of breaching decreases proportionally. The indemnitor has maximum incentive to perform in Year 1 (highest cap) and decreasing incentive in subsequent years—the opposite of what the parties typically intend. In a 5-year contract with straight-line depreciation, the cap in Year 5 is only 20% of the original value.",
+    "recommendation": "Either use a fixed cap (position 2-4) that doesn't erode over time, or narrow the triggers to fault-based (position 3 or higher) where the declining cap reflects the decreasing probability of latent claims rather than the decreasing cost of breach."
+  },
+  {
+    "id": "int_performance_obligation",
+    "title": "Performance Obligation vs. Damages Distinction",
+    "severity": "yellow",
+    "componentIds": ["obligation", "cap", "defenseControl"],
+    "triggerCondition": {
+      "type": "AND",
+      "conditions": [
+        { "componentId": "obligation", "operator": "==", "value": 0 },
+        { "componentId": "cap", "operator": ">=", "value": 3 },
+        { "componentId": "defenseControl", "operator": "<=", "value": 2 }
+      ]
+    },
+    "explanation": "When the indemnitor has a duty to defend (a performance obligation) and the contract includes a liability cap, the indemnitor's defense spending may not count toward the cap because it's performance, not damages. The indemnitor could spend 5x the cap on defense costs and then face additional liability up to the cap if it breaches any other obligation. This 'double exposure' is often unintended and should be addressed with an explicit performance obligation cap.",
+    "recommendation": "Add an explicit performance obligation cap that limits total spending on defense, or explicitly state that defense costs count toward the LOL cap. Address this gap directly rather than relying on the general LOL to cover it."
+  }
+]
