@@ -12,169 +12,298 @@ The tool does two things no existing legal technology does simultaneously:
 
 The master slider at the top computes a weighted aggregate of all component positions, giving users an at-a-glance read of overall balance. The escape hatch signaling system (green/yellow/red indicators) alerts users when their selected combination of positions creates cross-component interactions that have material risk implications — such as breach-based triggers combined with uncapped indemnification creating an end-run around the agreement's liability cap.
 
-## Current Implementation Status
+## Implementation Status
 
 ### ✅ Completed Features
 
-- **Data Layer (Phase 1)**: All 22 components with complete position data in `components.json`, 18 interactions in `interactions.json`, clause templates, presets, and type definitions
-- **Computation Engine (Phase 2)**: Calculator, interactions detection, clause assembler with unit tests
-- **State Management (Phase 3)**: Zustand stores for both application state (`useStore.ts`) and settings (`useSettingsStore.ts`)
-- **Core UI (Phase 4)**: Full component slider system, master slider, clause display, risk signal panel
-- **LLM Integration (Phase 5)**: Multi-provider support (Anthropic, OpenAI, Google, Groq, OpenRouter, Ollama)
-- **Analysis Mode (Phase 6)**: Clause parsing, comparison view, slider hydration
-- **Export System (Phase 7)**: Copy to clipboard, export functionality
+- **Data Layer**: All 22 components with complete position data in `components.json`, 18 interactions in `interactions.json`, clause templates, presets, and type definitions
+- **Computation Engine**: Calculator, interactions detection, clause assembler
+- **State Management**: Zustand stores for both application state (`useStore.ts`) and settings (`useSettingsStore.ts`)
+- **Core UI**: Full component slider system, master slider, clause display, risk signal panel
+- **LLM Integration**: Multi-provider support (Anthropic, OpenAI, Google, Groq, OpenRouter, Ollama)
+- **Analysis Mode**: Clause parsing, comparison view, slider hydration
+- **Export System**: Copy to clipboard functionality
 - **API Key Management**: Encrypted browser storage for API keys via Web Crypto API
 - **Progress UI**: Visual analysis progress with stages, timer, cancel button, timeout warnings
 
-### 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────┐
-│                  React Frontend                      │
-│  Next.js 14+ / TypeScript / Tailwind / Framer Motion │
-│                                                     │
-│  ┌────────────┐ ┌──────────────┐ ┌───────────────┐ │
-│  │ Mode Toggle│ │ Master Slider│ │ Risk Signals  │ │
-│  │ Draft/Parse│ │   Panel      │ │   Panel       │ │
-│  └────────────┘ └──────────────┘ └───────────────┘ │
-│  ┌──────────────────────────────────────────────┐   │
-│  │         Component Slider System               │   │
-│  │  15 primary + 7 IP sub-components             │   │
-│  │  Each with: enable/disable checkbox           │   │
-│  │            slider (when enabled)              │   │
-│  │            impact panels (hover)              │   │
-│  │            risk badges                        │   │
-│  └──────────────────────────────────────────────┘   │
-│  ┌──────────────────────────────────────────────┐   │
-│  │         Clause Display Panel                  │   │
-│  │  Real-time generated clause text              │   │
-│  │  Segment highlighting (linked to sliders)     │   │
-│  │  Copy / Export controls                       │   │
-│  └──────────────────────────────────────────────┘   │
-│                       │                             │
-│              ┌────────┴────────┐                    │
-│              │  Computation    │                    │
-│              │  Engine         │                    │
-│              │  (client-side)  │                    │
-│              └────────┬────────┘                    │
-│                       │                             │
-│              ┌────────┴────────┐                    │
-│              │  Multi-Provider │                    │
-│              │  LLM API        │                    │
-│              │  - Anthropic    │                    │
-│              │  - OpenAI       │                    │
-│              │  - Google       │                    │
-│              │  - Groq         │                    │
-│              │  - OpenRouter   │                    │
-│              │  - Ollama       │                    │
-│              └─────────────────┘                    │
-└─────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           React Frontend                                 │
+│                Next.js 14+ / TypeScript / Tailwind / Framer Motion       │
+│                                                                         │
+│  ┌─────────────┐  ┌──────────────┐  ┌────────────────┐  ┌────────────┐ │
+│  │ Mode Toggle │  │ Master Slider│  │  Risk Signals  │  │  Settings  │ │
+│  │ Draft/Parse │  │    Panel     │  │     Panel      │  │   Dialog   │ │
+│  └─────────────┘  └──────────────┘  └────────────────┘  └────────────┘ │
+│                                                                         │
+│  ┌────────────────────────────────────────────────────────────────────┐ │
+│  │                    Component Slider System                          │ │
+│  │                  15 primary + 7 IP sub-components                   │ │
+│  │                                                                     │ │
+│  │    Each slider has:                                                 │ │
+│  │    • Enable/disable checkbox                                        │ │
+│  │    • Position slider (3-8 discrete positions)                       │ │
+│  │    • Party A/B impact panels (hover)                                │ │
+│  │    • Risk badges (green/yellow/red)                                 │ │
+│  └────────────────────────────────────────────────────────────────────┘ │
+│                                                                         │
+│  ┌────────────────────────────────────────────────────────────────────┐ │
+│  │                    Clause Display Panel                             │ │
+│  │                                                                     │ │
+│  │    • Real-time generated clause text                                │ │
+│  │    • Section-by-section breakdown                                   │ │
+│  │    • Copy / Export controls                                         │ │
+│  │    • "[DRAFT — Not Reviewed by Counsel]" footer                     │ │
+│  └────────────────────────────────────────────────────────────────────┘ │
+│                                                                         │
+│                              │                                          │
+│                    ┌─────────┴─────────┐                                │
+│                    │   Computation     │                                │
+│                    │     Engine        │                                │
+│                    │  (client-side)    │                                │
+│                    │                   │                                │
+│                    │ • calculator.ts   │                                │
+│                    │ • interactions.ts │                                │
+│                    │ • assembler.ts    │                                │
+│                    └─────────┬─────────┘                                │
+│                              │                                          │
+│                    ┌─────────┴─────────┐                                │
+│                    │  Multi-Provider   │                                │
+│                    │    LLM API        │                                │
+│                    │                   │                                │
+│                    │ • /api/parse      │                                │
+│                    │ • /api/smooth     │                                │
+│                    │ • /api/settings   │                                │
+│                    └───────────────────┘                                │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Core Concepts
+## Core Technical Concepts
 
-### Components and Positions
+### 1. Components and Positions
 
-The indemnification clause is decomposed into **22 adjustable components** (15 primary + 7 IP sub-components). Each component has 3-8 discrete **positions** on a spectrum from Party A favorable (position 0) to Party B favorable (max position). Each position maps to:
+The indemnification clause is decomposed into **22 adjustable components** (15 primary + 7 IP sub-components). Each component has 3-8 discrete **positions** on a spectrum from Party A favorable (position 0) to Party B favorable (max position).
 
-- A **clause fragment** (the actual legal text)
-- **Party A impact** explanation
-- **Party B impact** explanation
-- **Escape hatch risk** level (green/yellow/red)
-- **Interaction IDs** linking to cross-component interactions
+**Component Structure:**
+```typescript
+{
+  id: string,                    // Unique identifier
+  name: string,                  // Display name
+  weight: number,                // 0-1, contribution to master position
+  description: string,           // Explanation
+  category: "core" | "procedure" | "limitation" | "supporting" | "ip",
+  parentId: string | null,       // null for primary, "ip" for IP sub-components
+  defaultPosition: number,       // Starting position
+  positions: Position[]          // Array of discrete positions
+}
+```
 
-### The Enable/Disable System
+**Position Structure:**
+```typescript
+{
+  index: number,                 // 0 = Party A favorable, max = Party B favorable
+  label: string,                 // Full description
+  shortLabel: string,            // Abbreviated for UI
+  clauseFragment: string,        // Legal text to insert
+  partyAImpact: string,          // Plain-language impact on Party A
+  partyBImpact: string,          // Plain-language impact on Party B
+  escapeHatchRisk: "green" | "yellow" | "red",
+  escapeHatchNote: string,       // Explanation
+  interactionIds: string[]       // Cross-component interactions
+}
+```
 
-Every component has a boolean `enabled` state:
+### 2. Component Weights
 
-- **Enabled + slider position** = component is active, its clause fragment is included in output, its weight counts in master slider calculation
-- **Disabled (greyed out)** = component is not present in the clause, its weight is excluded from master slider calculation, no clause fragment generated
+All 22 components have assigned weights that sum to exactly **1.00**:
 
-In **Drafting Mode**, all components start enabled at center positions.
+| Component | Weight | Category |
+|-----------|--------|----------|
+| cap | 0.16 | limitation |
+| triggers | 0.12 | core |
+| scope | 0.11 | core |
+| obligation | 0.07 | core |
+| survival | 0.06 | limitation |
+| notice | 0.05 | procedure |
+| defenseControl | 0.05 | procedure |
+| ip.rightsCovered | 0.05 | ip |
+| settlementConsent | 0.045 | procedure |
+| exclusivity | 0.04 | limitation |
+| directionality | 0.035 | core |
+| contributoryFault | 0.035 | supporting |
+| coveredPersons | 0.025 | supporting |
+| insurance | 0.025 | supporting |
+| ip.exclusions | 0.025 | ip |
+| ip.remediation | 0.025 | ip |
+| ip.openSource | 0.025 | ip |
+| ip.infringementStandard | 0.02 | ip |
+| ip.damages | 0.02 | ip |
+| mitigate | 0.02 | supporting |
+| ip.geoScope | 0.015 | ip |
+| subrogation | 0.015 | supporting |
 
-In **Analysis Mode**, the LLM parser determines which components are present in the uploaded clause and sets enabled/disabled accordingly. Users can then toggle components on/off with checkboxes.
+### 3. Master Position Calculation
 
-### Cross-Component Interactions
+**Formula:**
+```
+Master Position = Σ (normalizedPosition_i × effectiveWeight_i)
 
-18 documented interactions detect when combinations of component positions create risk conditions. Each interaction has:
+where:
+  normalizedPosition_i = (position_i / maxPosition_i) × 100
+  effectiveWeight_i = weight_i / Σ(weights of enabled components)
+```
 
-- A machine-evaluable **trigger condition** (e.g., `triggers.position <= 2 AND cap.position == 0`)
-- A **severity level** (red/yellow/green)
-- An **explanation** of the risk
-- A **recommendation**
+**Weight Redistribution:** When a component is disabled, its weight is redistributed proportionally to remaining enabled components. This ensures:
+- Disabled components don't affect master position
+- Total effective weight always equals 1.0
 
-The interaction engine runs on every state change and surfaces active interactions in the Risk Signal Panel.
+**Balance Classification:**
+| Score | Classification |
+|-------|----------------|
+| 0-29 | Strongly Favors Party A |
+| 30-44 | Moderately Favors Party A |
+| 45-55 | Balanced |
+| 56-70 | Moderately Favors Party B |
+| 71-100 | Strongly Favors Party B |
 
-### Master Slider
+### 4. Cross-Component Interactions
 
-The master slider is a **computed value** — a weighted average of all enabled component positions, normalized to 0-100. Weights are defined in the knowledge base and sum to 1.00. When a component is disabled, its weight is redistributed proportionally across enabled components.
+18 documented interactions detect when combinations create risk conditions:
 
-The master slider is bidirectional: dragging it adjusts all enabled sub-sliders proportionally.
+**Interaction Structure:**
+```typescript
+{
+  id: string,
+  title: string,
+  severity: "green" | "yellow" | "red",
+  componentIds: string[],
+  triggerCondition: {
+    type: "AND" | "OR",
+    conditions: [
+      { componentId: string, operator: "<=" | ">=" | "==" | "!=", value: number }
+    ]
+  },
+  explanation: string,
+  recommendation: string
+}
+```
 
-### Clause Assembly + LLM Smoothing
+**Critical Interactions (RED severity):**
+- `int_cap_bypass`: Breach triggers + uncapped = liability cap bypass
+- `int_consequential_pathway`: Consequential scope + uncapped = unlimited consequentials
+- `int_oss_copyleft`: OSS excluded + copyrights included = interpretive conflict
 
-**Phase 1 (instant):** Template-based fragment assembly. Deterministic, runs client-side, produces a structurally correct but potentially stilted clause.
+**Detection Algorithm:**
+```
+For each interaction:
+  Evaluate all conditions against current component states
+  Disabled components → condition evaluates to false
+  If (AND: all true) or (OR: any true): interaction is active
+Sort active interactions by severity (red → yellow → green)
+```
 
-**Phase 2 (async, ~1-2s):** LLM smoothing via configured provider. Takes the assembled fragments and produces professionally drafted prose while preserving exact legal substance. Debounced (800ms after last interaction). Fallback: raw assembly displayed if LLM unavailable.
+### 5. Clause Assembly
 
-### Clause Parsing (Analysis Mode)
+**Process:**
+1. Load templates from `clauseTemplates.json`
+2. For each section, check if required components are enabled
+3. Resolve `{{componentId}}` placeholders with clause fragments
+4. Build structured output with sections, subsections, defined terms
+5. Generate raw text for display/export
 
-When a user pastes/uploads an existing clause, the application:
+**Template Example:**
+```json
+{
+  "id": "general_main",
+  "template": "{{directionality}} {{obligation}} the Indemnified Party from {{scope}} arising out of {{triggers}}.",
+  "sourceComponents": ["directionality", "obligation", "scope", "triggers"]
+}
+```
 
-1. Sends the clause to the configured LLM with a structured prompt
-2. The LLM returns a JSON object mapping each component to: `{ enabled: boolean, position: number, confidence: number, excerpt: string }`
-3. The application sets slider states from the parsed result
-4. Components with `enabled: false` appear greyed out
-5. Components with low confidence show a visual indicator
-6. The original clause text is displayed alongside the parsed/generated version for comparison
+### 6. Clause Parsing (Analysis Mode)
+
+**Flow:**
+```
+User pastes clause → POST /api/parse → Server builds prompt with full taxonomy
+→ LLM analyzes clause → Returns JSON mapping → Server validates
+→ Client hydrates sliders → UI updates
+```
+
+**LLM Response Format:**
+```typescript
+{
+  components: {
+    [componentId]: {
+      enabled: boolean,
+      position: number,
+      confidence: number,  // 0.0-1.0
+      excerpt: string,
+      reasoning: string
+    }
+  },
+  overallBalance: number,
+  warnings: string[],
+  unmappedText: string[]
+}
+```
 
 ## File Structure
 
 ```
 indemnification-architect/
 ├── CLAUDE.md                          ← This file
-├── README.md                          ← User-facing documentation
+├── README.md                          ← User documentation with technical deep dive
+├── LICENSE                            ← MIT License
 ├── docs/
-│   ├── KNOWLEDGE_BASE.md             ← Complete indemnification taxonomy
-│   ├── DEVELOPMENT_PLAN.md           ← Phase-by-phase build plan
-│   └── INTERACTION_MATRIX.md         ← Cross-component interaction details
+│   ├── screenshots/                   ← UI screenshots for README
+│   ├── KNOWLEDGE_BASE.md              ← Complete indemnification taxonomy
+│   ├── DEVELOPMENT_PLAN.md            ← Phase-by-phase build plan
+│   ├── INTERACTION_MATRIX.md          ← Cross-component interaction details
+│   └── HANDOFF.md                     ← Developer handoff document
 ├── src/
 │   ├── app/                           ← Next.js App Router
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   ├── globals.css
+│   │   ├── layout.tsx                 ← Root layout with fonts
+│   │   ├── page.tsx                   ← Main application page
+│   │   ├── globals.css                ← Global styles (Tailwind)
 │   │   └── api/
-│   │       ├── smooth/route.ts        ← LLM clause smoothing endpoint
 │   │       ├── parse/route.ts         ← LLM clause parsing endpoint
+│   │       ├── smooth/route.ts        ← LLM clause smoothing endpoint
 │   │       └── settings/route.ts      ← Provider status and connection testing
 │   ├── components/
-│   │   ├── MasterSlider.tsx
-│   │   ├── ComponentGroup.tsx
-│   │   ├── ComponentSlider.tsx
-│   │   ├── IPSection.tsx
-│   │   ├── ClauseDisplay.tsx
-│   │   ├── RiskSignalPanel.tsx
+│   │   ├── MasterSlider.tsx           ← Overall balance slider
+│   │   ├── ComponentGroup.tsx         ← Accordion groups for categories
+│   │   ├── ComponentSlider.tsx        ← Individual component slider
+│   │   ├── IPSection.tsx              ← IP-specific components
+│   │   ├── ClauseDisplay.tsx          ← Real-time generated clause
+│   │   ├── RiskSignalPanel.tsx        ← Active interactions display
 │   │   ├── ClauseInput.tsx            ← Paste/upload for Analysis Mode
-│   │   ├── ExportControls.tsx
 │   │   ├── SettingsDialog.tsx         ← LLM provider and API key configuration
-│   │   └── ui/                        ← Shared primitives (Badge, Card, Button, etc.)
+│   │   └── ui/                        ← Shared primitives (Badge, Card, Button, Tooltip)
 │   ├── data/
-│   │   ├── components.json            ← All 22 component definitions
-│   │   ├── interactions.json          ← All 18 interaction definitions
+│   │   ├── components.json            ← All 22 component definitions (weights, positions)
+│   │   ├── interactions.json          ← All 18 interaction definitions (triggers, severity)
 │   │   ├── clauseTemplates.json       ← Clause structure templates
 │   │   └── presets.json               ← Contract type presets
 │   ├── engine/
-│   │   ├── calculator.ts              ← Master position computation
-│   │   ├── interactions.ts            ← Interaction detection
-│   │   └── assembler.ts               ← Fragment assembly
+│   │   ├── calculator.ts              ← Master position computation + weight redistribution
+│   │   ├── interactions.ts            ← Interaction detection engine
+│   │   ├── assembler.ts               ← Fragment assembly + template resolution
+│   │   └── index.ts                   ← Engine exports
 │   ├── store/
 │   │   ├── useStore.ts                ← Main application state (Zustand)
 │   │   └── useSettingsStore.ts        ← LLM settings and API key state
+│   ├── hooks/
+│   │   ├── useComponents.ts           ← Component data hooks
+│   │   ├── useDebounce.ts             ← Debounce utility
+│   │   ├── useInteractions.ts         ← Interaction hooks
+│   │   └── index.ts                   ← Hook exports
 │   ├── types/
 │   │   └── index.ts                   ← TypeScript type definitions
 │   └── lib/
 │       ├── secureStorage.ts           ← Encrypted API key storage (Web Crypto API)
-│       ├── export.ts                  ← Export utilities (clipboard, docx)
+│       ├── export.ts                  ← Export utilities (clipboard)
 │       └── llm/                       ← LLM client implementations
 │           ├── index.ts               ← Client factory
 │           ├── types.ts               ← LLMClient interface
@@ -184,8 +313,6 @@ indemnification-architect/
 │           ├── groq.ts                ← Groq client
 │           ├── openrouter.ts          ← OpenRouter client
 │           └── ollama.ts              ← Ollama local inference client
-├── tests/
-│   └── engine/                        ← Unit tests for computation engine
 ├── package.json
 ├── tsconfig.json
 ├── tailwind.config.ts
@@ -196,50 +323,93 @@ indemnification-architect/
 
 ### Supported Providers
 
-| Provider | Models | Configuration |
-|----------|--------|---------------|
-| Anthropic | claude-sonnet-4-20250514, claude-opus-4-20250514, claude-3-5-haiku | API key (env or browser) |
-| OpenAI | gpt-4o, gpt-4o-mini, gpt-4-turbo | API key (env or browser) |
-| Google AI | gemini-2.0-flash, gemini-1.5-pro | API key (env or browser) |
-| Groq | llama-3.3-70b-versatile, mixtral-8x7b-32768 | API key (env or browser) |
-| OpenRouter | Multiple providers via routing | API key (env or browser) |
-| Ollama | Any locally installed model | Base URL (default: localhost:11434) |
+| Provider | Default Model | Configuration |
+|----------|---------------|---------------|
+| Ollama | gpt-oss:120b-cloud | Base URL (default: localhost:11434) |
+| Anthropic | claude-sonnet-4-20250514 | API key (env or browser) |
+| OpenAI | gpt-4o | API key (env or browser) |
+| Google AI | gemini-2.0-flash | API key (env or browser) |
+| Groq | llama-3.3-70b-versatile | API key (env or browser) |
+| OpenRouter | anthropic/claude-sonnet-4 | API key (env or browser) |
 
 ### API Key Management
 
-API keys can be configured in two ways:
+**Two configuration methods:**
 
 1. **Environment Variables** (`.env` file):
    ```
-   ANTHROPIC_API_KEY=sk-...
+   ANTHROPIC_API_KEY=sk-ant-...
    OPENAI_API_KEY=sk-...
    GOOGLE_API_KEY=...
-   GROQ_API_KEY=...
-   OPENROUTER_API_KEY=...
+   GROQ_API_KEY=gsk_...
+   OPENROUTER_API_KEY=sk-or-...
    OLLAMA_BASE_URL=http://localhost:11434
    ```
 
 2. **Browser Storage** (Settings Dialog):
-   - Keys are encrypted using Web Crypto API (AES-GCM)
+   - Keys encrypted using Web Crypto API (AES-GCM)
    - Stored in localStorage with encryption
-   - Never transmitted to server in plain text
-   - Can be cleared from the Settings dialog
+   - Never transmitted in plain text
+   - Can be cleared from Settings dialog
 
-### Provider Priority
+**Priority:** Browser-stored key → Environment variable → Error
 
-When making API calls:
-1. Browser-stored key (if configured)
-2. Environment variable key
-3. Error if neither available
+### API Key Security
 
-## Key Technical Decisions
+- **Encryption**: AES-GCM with PBKDF2 key derivation (100,000 iterations)
+- **Storage**: Base64-encoded ciphertext in localStorage
+- **Transmission**: Only sent in request body when needed (HTTPS)
+- **Server-side**: Keys never logged or persisted
 
-1. **State management:** Zustand over Redux — lighter, simpler, better for computed values
-2. **Animation:** Framer Motion for spring physics on sliders and layout transitions
-3. **UI primitives:** Radix UI for accessible accordion, tooltip, dialog, slider
-4. **LLM providers:** Multi-provider support with factory pattern
-5. **API key security:** Web Crypto API for encrypted browser storage
-6. **Styling:** Tailwind CSS with a dark-first design that avoids generic AI aesthetics
+## State Management
+
+### Main Store (`useStore.ts`)
+
+```typescript
+{
+  mode: "drafting" | "analysis",
+  componentStates: Record<componentId, { enabled: boolean, position: number }>,
+  originalClause: string | null,
+  parsedResult: ParsedClauseResult | null,
+  smoothedClause: string | null,
+  smoothingInProgress: boolean,
+  parsingInProgress: boolean,
+
+  // Actions
+  setComponentPosition(id, position),
+  setComponentEnabled(id, enabled),
+  setMasterPosition(position),
+  loadParsedResult(result),
+  resetToDefaults()
+}
+```
+
+### Settings Store (`useSettingsStore.ts`)
+
+```typescript
+{
+  llmProvider: LLMProvider,
+  llmModel: string,
+  ollamaBaseUrl: string,
+  apiKeyStatus: Record<LLMProvider, boolean>,
+  _hasHydrated: boolean,
+
+  // Actions
+  setProvider(provider),
+  setModel(model),
+  setApiKey(provider, key),
+  getApiKey(provider)
+}
+```
+
+### Derived Selectors
+
+```typescript
+useMasterPosition()       // Computed 0-100 balance
+useActiveInteractions()   // Triggered interactions
+useAssembledClause()      // Generated clause object
+useEffectiveWeights()     // Weight distribution
+```
 
 ## Running the Application
 
@@ -257,7 +427,7 @@ npm run build
 npm start
 ```
 
-## Legal Disclaimers (Must Be Present in Production)
+## Legal Disclaimers
 
 Every page must include: "This tool generates draft language for informational and educational purposes. Output should be reviewed by qualified legal counsel."
 
@@ -267,7 +437,8 @@ The tool must never claim to provide legal advice or create an attorney-client r
 
 ## Reference Materials
 
+- `README.md` — User-facing documentation with complete technical deep dive
 - `docs/KNOWLEDGE_BASE.md` — Complete taxonomy of all components, positions, and impact analysis
 - `docs/DEVELOPMENT_PLAN.md` — Detailed phase-by-phase build plan with deliverables
 - `docs/INTERACTION_MATRIX.md` — Cross-component interaction details and trigger conditions
-- `README.md` — User-facing documentation with setup instructions
+- `docs/HANDOFF.md` — Developer handoff document
