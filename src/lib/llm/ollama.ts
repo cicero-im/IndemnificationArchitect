@@ -6,13 +6,16 @@
 
 import type { LLMClient } from './types';
 
+// Default Ollama URL - check environment variable first (important for Docker)
+const DEFAULT_OLLAMA_URL = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
+
 export class OllamaClient implements LLMClient {
   private baseUrl: string;
   private model: string;
 
   constructor(
     model: string = 'llama3.3',
-    baseUrl: string = 'http://localhost:11434'
+    baseUrl: string = DEFAULT_OLLAMA_URL
   ) {
     this.baseUrl = baseUrl;
     this.model = model;
@@ -69,7 +72,7 @@ export class OllamaClient implements LLMClient {
 }
 
 export async function isOllamaConfigured(
-  baseUrl: string = 'http://localhost:11434'
+  baseUrl: string = DEFAULT_OLLAMA_URL
 ): Promise<boolean> {
   try {
     const response = await fetch(`${baseUrl}/api/tags`);
@@ -80,7 +83,7 @@ export async function isOllamaConfigured(
 }
 
 export async function getOllamaModels(
-  baseUrl: string = 'http://localhost:11434'
+  baseUrl: string = DEFAULT_OLLAMA_URL
 ): Promise<string[]> {
   try {
     const response = await fetch(`${baseUrl}/api/tags`);

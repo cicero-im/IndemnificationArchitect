@@ -105,9 +105,12 @@ ${clauseText}
 Analyze this clause and return a JSON object mapping each component to its position in the clause.`;
 
     // Create LLM client and generate
+    // For Ollama, use provided URL or fall back to environment variable (important for Docker)
+    const effectiveOllamaUrl = ollamaBaseUrl || process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
+
     const client = createLLMClient(provider, {
       model,
-      baseUrl: ollamaBaseUrl,
+      baseUrl: effectiveOllamaUrl,
       apiKey,
     });
 

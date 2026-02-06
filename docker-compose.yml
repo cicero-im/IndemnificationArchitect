@@ -1,0 +1,24 @@
+services:
+  indemnification-architect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: indemnification-architect
+    ports:
+      # Map host port 3004 to container port 3000
+      # Access the app at http://localhost:3004
+      - "3004:3000"
+    environment:
+      - NODE_ENV=production
+      # LLM Provider API keys (optional - can also configure in Settings UI)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      # Ollama URL - defaults to host machine's Ollama instance
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    restart: unless-stopped
+    # Allow container to reach services running on the host machine (e.g., Ollama)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

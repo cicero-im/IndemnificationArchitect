@@ -42,9 +42,12 @@ export async function POST(request: Request) {
     };
 
     // Create client and test connection
+    // For Ollama, use provided URL or fall back to environment variable (important for Docker)
+    const effectiveOllamaUrl = ollamaBaseUrl || process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
+
     const client = createLLMClient(provider, {
       model,
-      baseUrl: ollamaBaseUrl,
+      baseUrl: effectiveOllamaUrl,
       apiKey,
     });
 

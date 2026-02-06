@@ -41,28 +41,105 @@ The tool alerts you when slider combinations create problematic escape hatches o
 
 ## Quick Start
 
-### Prerequisites
+Choose your preferred installation method:
+
+| Method | Best For | Requirements |
+|--------|----------|--------------|
+| [**Docker Desktop**](#option-a-docker-desktop-recommended) | Easy setup, no Node.js needed | Docker Desktop |
+| [**Local Development**](#option-b-local-development) | Development, customization | Node.js 18+ |
+
+You'll also need an **LLM provider** — choose one:
+- [Anthropic API key](https://console.anthropic.com/) (Claude)
+- [OpenAI API key](https://platform.openai.com/) (GPT)
+- [Google AI API key](https://aistudio.google.com/) (Gemini)
+- [Groq API key](https://console.groq.com/)
+- [OpenRouter API key](https://openrouter.ai/)
+- [Ollama](https://ollama.com/) (free, runs locally)
+
+---
+
+### Option A: Docker Desktop (Recommended)
+
+The easiest way to run Indemnification Architect. No Node.js installation required.
+
+#### Prerequisites
+
+- **Docker Desktop** — [Download here](https://www.docker.com/products/docker-desktop/)
+
+#### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Tucuxi-Inc/IndemnificationArchitect.git
+cd IndemnificationArchitect/indemnification-architect
+```
+
+#### 2. Configure API Keys (Optional)
+
+Create a `.env` file with your API keys:
+
+```bash
+cp .env.example .env
+# Edit .env with your API key(s)
+```
+
+Or skip this step and configure keys in the app's Settings dialog later.
+
+#### 3. Build and Run
+
+```bash
+docker-compose up -d --build
+```
+
+#### 4. Open the App
+
+Navigate to **[http://localhost:3004](http://localhost:3004)**
+
+#### Docker Commands Reference
+
+```bash
+# Start the container
+docker-compose up -d
+
+# Stop the container
+docker-compose down
+
+# View logs
+docker-compose logs -f
+
+# Rebuild after code changes
+docker-compose up -d --build
+```
+
+#### Using Ollama with Docker
+
+If Ollama runs on your host machine, the container connects to it automatically via `host.docker.internal`:
+
+```bash
+# Ensure Ollama is running on your host
+ollama serve
+
+# Start the Docker container
+docker-compose up -d
+
+# In the app Settings, select "Ollama" as the provider
+```
+
+---
+
+### Option B: Local Development
+
+For development or if you prefer running without Docker.
+
+#### Prerequisites
 
 - **Node.js 18+** — [Download here](https://nodejs.org/)
 - **npm** (comes with Node.js)
-- **An LLM provider** — Choose one:
-  - [Anthropic API key](https://console.anthropic.com/)
-  - [OpenAI API key](https://platform.openai.com/)
-  - [Google AI API key](https://aistudio.google.com/)
-  - [Groq API key](https://console.groq.com/)
-  - [OpenRouter API key](https://openrouter.ai/)
-  - [Ollama](https://ollama.com/) (free, runs locally)
 
-### Step-by-Step Setup
-
-#### 1. Clone or Download the Project
+#### 1. Clone the Repository
 
 ```bash
-# If you have git installed:
 git clone https://github.com/Tucuxi-Inc/IndemnificationArchitect.git
-cd IndemnificationArchitect
-
-# Or download and extract the ZIP, then open the folder in your terminal
+cd IndemnificationArchitect/indemnification-architect
 ```
 
 #### 2. Install Dependencies
@@ -71,24 +148,15 @@ cd IndemnificationArchitect
 npm install
 ```
 
-This will download all required packages. It may take a minute or two.
+#### 3. Configure API Keys (Optional)
 
-#### 3. Configure Your LLM Provider
-
-You have two options:
-
-**Option A: Environment Variables (Recommended for Development)**
-
-Create a file named `.env` in the project root:
+Create a `.env` file:
 
 ```bash
-# Copy the example file
 cp .env.example .env
-
-# Then edit .env with your API key
 ```
 
-Add your API key to the `.env` file:
+Add your API key(s):
 
 ```env
 # For Anthropic (Claude)
@@ -106,13 +174,11 @@ GROQ_API_KEY=gsk_your-key-here
 # For OpenRouter
 OPENROUTER_API_KEY=sk-or-your-key-here
 
-# For Ollama (local) - no API key needed, just the URL
+# For Ollama (local) - no API key needed
 OLLAMA_BASE_URL=http://localhost:11434
 ```
 
-**Option B: Browser Storage (Configure in the App)**
-
-You can also enter API keys directly in the Settings dialog after starting the app. These are encrypted and stored in your browser.
+Or configure keys in the app's Settings dialog after starting.
 
 #### 4. Start the Application
 
@@ -120,15 +186,11 @@ You can also enter API keys directly in the Settings dialog after starting the a
 npm run dev
 ```
 
-You should see output like:
-```
-▲ Next.js 14.x.x
-- Local:        http://localhost:3000
-```
+#### 5. Open the App
 
-#### 5. Open in Your Browser
+Navigate to **[http://localhost:3000](http://localhost:3000)**
 
-Navigate to [http://localhost:3000](http://localhost:3000)
+---
 
 ## Using the Application
 
